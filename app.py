@@ -1,20 +1,75 @@
 import streamlit as st
 import pandas as pd
 import os
+import re
 import time
+import base64
 from datetime import datetime
 
 # 設定網頁標題同版面
-st.set_page_config(page_title="2026 追星紀錄", page_icon="🎫", layout="wide")
+st.set_page_config(page_title="追星紀錄", page_icon="🎫", layout="wide")
 
-CSV_FILE = "concerts.csv"
-POSTER_DIR = "posters"
 COLUMNS = ["日期", "演出者", "演唱會名稱", "地點", "票價", "座位", "當日感受", "YouTube連結", "海報檔案"]
 
-# 自動建立放海報圖片嘅資料夾
+# ── 1. 用戶名稱識別區（各自獨立儲存紀錄） ──
+st.sidebar.header("👤 用戶空間")
+raw_user = st.sidebar.text_input(
+    "輸入你嘅專屬名稱 / 代號",
+    placeholder="例如：ting 或 friend123",
+    help="每個名稱會有自己獨立嘅演唱會紀錄同海報資料夾"
+)
+
+if not raw_user.strip():
+    st.title("🎫 追星紀錄")
+    st.info("👈 請先喺左邊側邊欄輸入你嘅**專屬名稱／代號**，即可開始使用屬於你嘅個人紀錄簿！")
+    st.caption("小貼士：唔同名稱嘅紀錄同海報會分開儲存；建議用一個唔易撞名嘅代號（英文、數字或中文都可以）。")
+    st.stop()
+
+# 清理檔名，避免特殊符號導致錯誤
+safe_user = re.sub(r'[^\w\-]', '_', raw_user.strip().lower())
+CSV_FILE = f"concerts_{safe_user}.csv"
+POSTER_DIR = f"posters_{safe_user}"
 os.makedirs(POSTER_DIR, exist_ok=True)
 
-# 讀取或建立 CSV 檔案
+st.sidebar.success(f"目前空間：**{raw_user.strip()}**")
+
+# ── 2. 個人化設定區（背景圖 ＋ 背景歌） ──
+with st.sidebar.expander("🎨 個人化設定（背景圖 / 歌）"):
+    bg_file = st.file_uploader("上傳背景圖片", type=["jpg", "jpeg", "png", "webp"], key="bg_uploader")
+    if bg_file is not None:
+        bg_base64 = base64.b64encode(bg_file.getvalue()).decode()
+        st.session_state["custom_bg"] = bg_base64
+    if st.button("重設預設背景"):
+        st.session_state["custom_bg"] = None
+
+    default_bgm = st.session_state.get("custom_bgm", "")
+    bgm_url = st.text_input("YouTube 背景歌連結", value=default_bgm, placeholder="https://www.youtube.com/watch?v=...")
+    st.session_state["custom_bgm"] = bgm_url
+
+# 套用自訂背景圖片（加淡白色遮罩等啲字睇得清）
+if st.session_state.get("custom_bg"):
+    st.markdown(
+        f"""
+        <style>
+        .stApp {{
+            background-image: linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)),
+                              url("data:image/png;base64,{st.session_state['custom_bg']}");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+# 如果有填寫 YouTube 背景歌，喺側邊欄顯示播放器
+if st.session_state.get("custom_bgm") and "http" in st.session_state["custom_bgm"]:
+    with st.sidebar:
+        st.caption("🎵 背景音樂")
+        st.video(st.session_state["custom_bgm"])
+
+# ── 3. 讀寫資料函式 ──
 def load_data():
     if os.path.exists(CSV_FILE):
         df = pd.read_csv(CSV_FILE)
@@ -38,9 +93,10 @@ def save_poster(uploaded_file, date_str):
 
 df = load_data()
 
-st.title("🎫 我的追星紀錄")
+st.title(f"🎫 {raw_user.strip()} 的追星紀錄")
 
-# 側邊欄：新增演唱會紀錄表單
+# ── 4. 側邊欄：新增演唱會紀錄表單 ──
+st.sidebar.divider()
 st.sidebar.header("➕ 新增紀錄")
 with st.sidebar.form("add_form", clear_on_submit=True):
     date = st.date_input("日期")
@@ -75,7 +131,7 @@ with st.sidebar.form("add_form", clear_on_submit=True):
         else:
             st.sidebar.error("請最少填寫「演出者」同「演唱會名稱」")
 
-# 主畫面：數據統計
+# ── 5. 主畫面：數據統計 ──
 col1, col2 = st.columns(2)
 with col1:
     st.metric("總觀看場數", f"{len(df)} 場")
@@ -85,7 +141,7 @@ with col2:
 
 st.divider()
 
-# 分頁：海報牆 / 紀錄明細 / 統計排行 / 原始表格
+# ── 6. 分頁：海報牆 / 紀錄明細 / 統計排行 / 原始表格 ──
 tab1, tab2, tab3, tab4 = st.tabs(["🖼️ 海報牆", "📝 紀錄明細 (可修改/刪除)", "📊 統計排行", "🗂️ 原始表格"])
 
 with tab1:
@@ -126,7 +182,6 @@ with tab2:
                         st.video(str(row['YouTube連結']))
 
                 st.divider()
-                # 修改 / 刪除功能區
                 if st.checkbox("✏️ 編輯或刪除此紀錄", key=f"toggle_edit_{idx}"):
                     with st.form(f"edit_form_{idx}"):
                         try:
