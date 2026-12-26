@@ -185,7 +185,8 @@
       padding: 16px 20px;
     }
     .stat-label { font-size: 0.85rem; color: var(--muted); }
-    .stat-value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .stat-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; line-height: 1.35; }
+    .stat-sub-totals { font-size: 0.95rem; font-weight: 600; margin-top: 4px; line-height: 1.45; }
 
     .tabs {
       display: flex;
@@ -230,7 +231,7 @@
       }
       .poster-info { padding: 6px; }
       .poster-artist { font-size: 0.8rem; }
-      .poster-meta { font-size: 0.68rem; line-height: 1.25; }
+      .poster-meta { font-size: 0.72rem; line-height: 1.25; }
     }
     .poster-item {
       border-radius: 12px;
@@ -250,9 +251,9 @@
       color: var(--muted);
       font-size: 2rem;
     }
-    .poster-info { padding: 10px 12px; }
+    .poster-info { padding: 8px; text-align: center; }
     .poster-artist { font-weight: 700; font-size: 0.98rem; word-break: break-word; }
-    .poster-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; line-height: 1.35; word-break: break-word; }
+    .poster-meta { font-size: 0.82rem; color: var(--muted); margin-top: 0; font-weight: 600; word-break: break-word; }
 
     /* Detail List */
     details.record-card {
@@ -267,6 +268,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .record-body {
       margin-top: 14px;
@@ -296,6 +298,11 @@
     }
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 8px;
     }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
@@ -367,7 +374,7 @@
       </div>
       <div class="top-actions">
         <button onclick="openModal()">➕ 新增紀錄</button>
-        <button class="btn-outline" onclick="toggleSettings()">🎨 背景 / 歌</button>
+        <button class="btn-outline" onclick="toggleSettings()">🎨 外觀 / 歌</button>
         <button class="btn-outline" onclick="showCover()">📕 封面</button>
         <button class="btn-outline" onclick="exportData()">💾 匯出</button>
         <button class="btn-outline" onclick="document.getElementById('importFile').click()">📂 匯入</button>
@@ -387,8 +394,8 @@
           <input type="text" id="settingSub" placeholder="收藏每一場令心跳加速嘅夜晚" />
         </div>
         <div>
-          <label>顯示貨幣</label>
-          <select id="settingCurrency" onchange="previewAppearance()">
+          <label>預設貨幣（新增紀錄時自動選取）</label>
+          <select id="settingCurrency">
             <option value="HK$">HK$ (港幣)</option>
             <option value="KRW ₩">KRW ₩ (韓元)</option>
             <option value="NT$">NT$ (台幣)</option>
@@ -431,7 +438,7 @@
         <div class="stat-value" id="statCount">0 場</div>
       </div>
       <div class="stat-card glass">
-        <div class="stat-label">總花費</div>
+        <div class="stat-label">總花費（按貨幣分類）</div>
         <div class="stat-value" id="statTotal">HK$ 0</div>
       </div>
     </div>
@@ -460,8 +467,20 @@
         <input type="date" id="fDate" />
       </div>
       <div>
-        <label id="fPriceLabel">票價 (HK$)</label>
-        <input type="number" id="fPrice" min="0" step="10" value="0" />
+        <label>票價及貨幣</label>
+        <div class="price-row">
+          <select id="fCurrency">
+            <option value="HK$">HK$</option>
+            <option value="KRW ₩">KRW ₩</option>
+            <option value="NT$">NT$</option>
+            <option value="JPY ¥">JPY ¥</option>
+            <option value="US$">US$</option>
+            <option value="CNY ¥">CNY ¥</option>
+            <option value="S$">S$</option>
+            <option value="€">€</option>
+          </select>
+          <input type="number" id="fPrice" min="0" step="10" value="0" />
+        </div>
       </div>
       <div>
         <label>演出者 *</label>
@@ -469,7 +488,7 @@
       </div>
       <div>
         <label>演唱會名稱 *</label>
-        <input type="text" id="fTitle" placeholder="例如：COLORS" />
+        <input type="text" id="fTitle" placeholder="例如：CONTINUE" />
       </div>
       <div>
         <label>地點</label>
@@ -510,7 +529,7 @@
   let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
   let tempPosterData = "";
 
-  function getCurrency() {
+  function getDefaultCurrency() {
     return settings.currency || "HK$";
   }
 
@@ -574,7 +593,7 @@
     el.style.display = el.style.display === "none" ? "block" : "none";
     document.getElementById("settingTitle").value = settings.title || "🎫 我的追星紀錄";
     document.getElementById("settingSub").value = settings.sub || "收藏每一場令心跳加速嘅夜晚";
-    document.getElementById("settingCurrency").value = getCurrency();
+    document.getElementById("settingCurrency").value = getDefaultCurrency();
     document.getElementById("settingOpacity").value = settings.opacity ?? 62;
     document.getElementById("settingBlur").value = settings.blur ?? 0;
     document.getElementById("settingBgm").value = settings.bgm || "";
@@ -654,17 +673,17 @@
   function openModal(id = null) {
     tempPosterData = "";
     document.getElementById("fPosterFile").value = "";
-    document.getElementById("fPriceLabel").textContent = `票價 (${getCurrency()})`;
     if (id) {
       const r = records.find(x => x.id === id);
       if (!r) return;
       document.getElementById("modalTitle").textContent = "✏️ 編輯紀錄";
       document.getElementById("editId").value = r.id;
       document.getElementById("fDate").value = r.date || "";
+      document.getElementById("fCurrency").value = r.currency || getDefaultCurrency();
+      document.getElementById("fPrice").value = r.price || 0;
       document.getElementById("fArtist").value = r.artist || "";
       document.getElementById("fTitle").value = r.title || "";
       document.getElementById("fVenue").value = r.venue || "";
-      document.getElementById("fPrice").value = r.price || 0;
       document.getElementById("fSeat").value = r.seat || "";
       document.getElementById("fPosterUrl").value = r.poster && r.poster.startsWith("http") ? r.poster : "";
       tempPosterData = r.poster && r.poster.startsWith("data:") ? r.poster : "";
@@ -674,10 +693,11 @@
       document.getElementById("modalTitle").textContent = "➕ 新增演唱會紀錄";
       document.getElementById("editId").value = "";
       document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("fCurrency").value = getDefaultCurrency();
+      document.getElementById("fPrice").value = 0;
       document.getElementById("fArtist").value = "";
       document.getElementById("fTitle").value = "";
       document.getElementById("fVenue").value = "";
-      document.getElementById("fPrice").value = 0;
       document.getElementById("fSeat").value = "";
       document.getElementById("fPosterUrl").value = "";
       document.getElementById("fYoutube").value = "";
@@ -702,10 +722,11 @@
     const rec = {
       id,
       date: document.getElementById("fDate").value,
+      currency: document.getElementById("fCurrency").value,
+      price: Number(document.getElementById("fPrice").value) || 0,
       artist,
       title,
       venue: document.getElementById("fVenue").value.trim(),
-      price: Number(document.getElementById("fPrice").value) || 0,
       seat: document.getElementById("fSeat").value.trim(),
       poster: posterUrl || tempPosterData || "",
       youtube: document.getElementById("fYoutube").value.trim(),
@@ -758,14 +779,31 @@
   }
 
   function render() {
-    const cur = getCurrency();
+    const defaultCur = getDefaultCurrency();
     const sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     document.getElementById("statCount").textContent = `${sorted.length} 場`;
     document.getElementById("coverMeta").textContent = `已收藏 ${sorted.length} 場回憶`;
-    const total = sorted.reduce((s, r) => s + (Number(r.price) || 0), 0);
-    document.getElementById("statTotal").textContent = `${cur} ${total.toLocaleString()}`;
 
-    // Posters
+    // 按貨幣分類加總總花費
+    const totalsByCurrency = {};
+    sorted.forEach(r => {
+      const c = r.currency || defaultCur;
+      totalsByCurrency[c] = (totalsByCurrency[c] || 0) + (Number(r.price) || 0);
+    });
+    const totalEntries = Object.entries(totalsByCurrency);
+    const totalEl = document.getElementById("statTotal");
+    if (!totalEntries.length) {
+      totalEl.className = "stat-value";
+      totalEl.textContent = `${defaultCur} 0`;
+    } else if (totalEntries.length === 1) {
+      totalEl.className = "stat-value";
+      totalEl.textContent = `${totalEntries[0][0]} ${totalEntries[0][1].toLocaleString()}`;
+    } else {
+      totalEl.className = "stat-sub-totals";
+      totalEl.innerHTML = totalEntries.map(([c, sum]) => `${c} ${sum.toLocaleString()}`).join("<br/>");
+    }
+
+    // Posters（自動按日期由新到舊排，淨係顯示海報同置中日期）
     const pEl = document.getElementById("tab-posters");
     if (!sorted.length) {
       pEl.innerHTML = `<div class="card glass empty">暫時未有紀錄，撳右上角「➕ 新增紀錄」開始啦！</div>`;
@@ -774,8 +812,7 @@
         <div class="poster-item glass" onclick="openModal('${r.id}')">
           ${r.poster ? `<img class="poster-img" src="${r.poster}" alt="${r.title}" />` : `<div class="poster-img">🎫</div>`}
           <div class="poster-info">
-            <div class="poster-artist">${r.artist}</div>
-            <div class="poster-meta">${r.title}<br/>📅 ${r.date || ""} ｜ ${cur} ${Number(r.price || 0).toLocaleString()}</div>
+            <div class="poster-meta">${r.date || ""}</div>
           </div>
         </div>
       `).join("") + `</div>`;
@@ -788,11 +825,12 @@
     } else {
       dEl.innerHTML = sorted.map(r => {
         const yt = getYoutubeEmbed(r.youtube);
+        const cur = r.currency || defaultCur;
         return `
         <details class="record-card glass">
           <summary>
             <span>📅 ${r.date || ""} ｜ ${r.artist} - ${r.title}</span>
-            <span style="color:var(--muted); font-weight:400;">${cur} ${Number(r.price || 0).toLocaleString()}</span>
+            <span style="color:var(--muted); font-weight:400; white-space:nowrap;">${cur} ${Number(r.price || 0).toLocaleString()}</span>
           </summary>
           <div class="record-body">
             <div>${r.poster ? `<img src="${r.poster}" />` : `<div class="poster-img" style="border-radius:10px;">🎫</div>`}</div>
