@@ -7,12 +7,13 @@
   <style>
     :root {
       --bg: #faf6f0;
-      --card: rgba(255, 255, 255, 0.92);
-      --text: #3d312a;
-      --muted: #7a6b60;
+      --card: rgba(255, 255, 255, 0.55);
+      --card-strong: rgba(255, 255, 255, 0.72);
+      --text: #2e241f;
+      --muted: #5c4e44;
       --accent: #c07a5a;
       --accent-hover: #a86446;
-      --border: #e6dcd1;
+      --border: rgba(255, 255, 255, 0.65);
       --danger: #c94a4a;
     }
     * { box-sizing: border-box; }
@@ -26,9 +27,97 @@
       color: var(--text);
       min-height: 100vh;
     }
+
+    /* ── Book Cover Opening Page ── */
+    #coverPage {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(245, 232, 218, 0.92), rgba(226, 200, 178, 0.92));
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #coverPage.has-bg {
+      background-color: #2e241f;
+    }
+    #coverPage.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .cover-card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 48px 36px;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .cover-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 18px;
+    }
+    .cover-title {
+      font-size: 2.2rem;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    .cover-sub {
+      font-size: 1rem;
+      margin: 0 0 26px;
+      opacity: 0.95;
+    }
+    .cover-meta {
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      opacity: 0.92;
+    }
+    .cover-btn {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      transition: transform 0.15s, background 0.2s;
+    }
+    .cover-btn:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ── Main App Layer (更淺遮罩，令背景更出) ── */
     .bg-overlay {
       min-height: 100vh;
-      background: rgba(250, 246, 240, 0.80);
+      background: rgba(255, 252, 247, 0.35);
       padding-bottom: 60px;
     }
     .container {
@@ -43,29 +132,45 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 20px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
     }
-    h1 { margin: 0; font-size: 1.7rem; }
-    .subtitle { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .subtitle { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     button, .btn {
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: background 0.2s;
     }
     button:hover { background: var(--accent-hover); }
     .btn-outline {
-      background: var(--card);
+      background: var(--card-strong);
       color: var(--text);
       border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
     }
-    .btn-outline:hover { background: #f3ece3; }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.9); }
     .btn-danger { background: var(--danger); }
     .btn-danger:hover { background: #a83a3a; }
+
+    /* 半透明磨砂卡片 */
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
 
     .stats {
       display: grid;
@@ -74,8 +179,6 @@
       margin-bottom: 18px;
     }
     .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 20px;
     }
@@ -93,6 +196,7 @@
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
       white-space: nowrap;
     }
     .tab-btn.active {
@@ -105,8 +209,6 @@
     .panel.active { display: block; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 14px;
@@ -119,8 +221,6 @@
       gap: 14px;
     }
     .poster-item {
-      background: var(--card);
-      border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
@@ -131,7 +231,7 @@
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
-      background: #efe7dc;
+      background: rgba(239, 231, 220, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -144,8 +244,6 @@
 
     /* Detail List */
     details.record-card {
-      background: var(--card);
-      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 12px;
@@ -161,7 +259,7 @@
     .record-body {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.6);
       display: grid;
       grid-template-columns: 180px 1fr;
       gap: 16px;
@@ -192,10 +290,10 @@
     input, textarea {
       width: 100%;
       padding: 9px 11px;
-      border: 1px solid var(--border);
+      border: 1px solid #dfd3c6;
       border-radius: 9px;
       font-size: 0.95rem;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text);
       font-family: inherit;
     }
@@ -204,7 +302,7 @@
     /* Bar Chart */
     .bar-row { margin-bottom: 10px; }
     .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
-    .bar-track { background: #efe7dc; border-radius: 8px; height: 18px; overflow: hidden; }
+    .bar-track { background: rgba(255, 255, 255, 0.55); border-radius: 8px; height: 18px; overflow: hidden; }
     .bar-fill { background: var(--accent); height: 100%; border-radius: 8px; }
 
     .bgm-box { margin-bottom: 16px; }
@@ -215,7 +313,7 @@
       position: fixed; inset: 0;
       background: rgba(0,0,0,0.45);
       align-items: center; justify-content: center;
-      padding: 16px; z-index: 100;
+      padding: 16px; z-index: 300;
     }
     .modal-bg.open { display: flex; }
     .modal {
@@ -230,6 +328,19 @@
   </style>
 </head>
 <body>
+
+<!-- Book Cover Opening Page -->
+<div id="coverPage">
+  <div class="cover-scrim"></div>
+  <div class="cover-card">
+    <div class="cover-badge">Concert Diary</div>
+    <h1 class="cover-title" id="coverTitle">🎫 我的追星紀錄</h1>
+    <p class="cover-sub" id="coverSub">收藏每一場令心跳加速嘅夜晚</p>
+    <div class="cover-meta" id="coverMeta">已收藏 0 場回憶</div>
+    <button class="cover-btn" onclick="openBook()">📖 翻開紀錄簿</button>
+  </div>
+</div>
+
 <div class="bg-overlay">
   <div class="container">
     <header>
@@ -240,25 +351,30 @@
       <div class="top-actions">
         <button onclick="openModal()">➕ 新增紀錄</button>
         <button class="btn-outline" onclick="toggleSettings()">🎨 背景 / 歌</button>
-        <button class="btn-outline" onclick="exportData()">💾 匯出備份</button>
-        <button class="btn-outline" onclick="document.getElementById('importFile').click()">📂 匯入備份</button>
+        <button class="btn-outline" onclick="showCover()">📕 封面</button>
+        <button class="btn-outline" onclick="exportData()">💾 匯出</button>
+        <button class="btn-outline" onclick="document.getElementById('importFile').click()">📂 匯入</button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
       </div>
     </header>
 
     <!-- Personalization Panel -->
-    <div id="settingsCard" class="card" style="display:none;">
+    <div id="settingsCard" class="card glass" style="display:none;">
       <div class="form-grid">
         <div>
-          <label>網頁標題</label>
+          <label>書名 / 網頁標題</label>
           <input type="text" id="settingTitle" placeholder="🎫 我的追星紀錄" />
         </div>
         <div>
+          <label>封面副標題</label>
+          <input type="text" id="settingSub" placeholder="收藏每一場令心跳加速嘅夜晚" />
+        </div>
+        <div class="full">
           <label>YouTube 背景歌連結 (選填)</label>
           <input type="text" id="settingBgm" placeholder="https://www.youtube.com/watch?v=..." />
         </div>
         <div class="full">
-          <label>上傳自訂背景圖片 (自動儲於本機)</label>
+          <label>上傳自訂背景 / 封面圖片 (自動儲於本機)</label>
           <input type="file" id="settingBgFile" accept="image/*" onchange="handleBgUpload(event)" />
         </div>
       </div>
@@ -272,11 +388,11 @@
 
     <!-- Stats -->
     <div class="stats">
-      <div class="stat-card">
+      <div class="stat-card glass">
         <div class="stat-label">總觀看場數</div>
         <div class="stat-value" id="statCount">0 場</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card glass">
         <div class="stat-label">總花費</div>
         <div class="stat-value" id="statTotal">HK$ 0</div>
       </div>
@@ -356,6 +472,14 @@
   let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
   let tempPosterData = "";
 
+  function openBook() {
+    document.getElementById("coverPage").classList.add("hidden");
+  }
+
+  function showCover() {
+    document.getElementById("coverPage").classList.remove("hidden");
+  }
+
   function saveAll() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
     render();
@@ -398,6 +522,7 @@
     if (!file) return;
     compressImage(file, 1280, dataUrl => {
       settings.bg = dataUrl;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       applySettings();
     });
   }
@@ -406,11 +531,13 @@
     const el = document.getElementById("settingsCard");
     el.style.display = el.style.display === "none" ? "block" : "none";
     document.getElementById("settingTitle").value = settings.title || "🎫 我的追星紀錄";
+    document.getElementById("settingSub").value = settings.sub || "收藏每一場令心跳加速嘅夜晚";
     document.getElementById("settingBgm").value = settings.bgm || "";
   }
 
   function saveSettings() {
     settings.title = document.getElementById("settingTitle").value.trim() || "🎫 我的追星紀錄";
+    settings.sub = document.getElementById("settingSub").value.trim() || "收藏每一場令心跳加速嘅夜晚";
     settings.bgm = document.getElementById("settingBgm").value.trim();
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     applySettings();
@@ -424,8 +551,23 @@
   }
 
   function applySettings() {
-    document.getElementById("pageTitle").textContent = settings.title || "🎫 我的追星紀錄";
-    document.body.style.backgroundImage = settings.bg ? `url("${settings.bg}")` : "none";
+    const title = settings.title || "🎫 我的追星紀錄";
+    const sub = settings.sub || "收藏每一場令心跳加速嘅夜晚";
+    document.getElementById("pageTitle").textContent = title;
+    document.getElementById("coverTitle").textContent = title;
+    document.getElementById("coverSub").textContent = sub;
+
+    const coverEl = document.getElementById("coverPage");
+    if (settings.bg) {
+      document.body.style.backgroundImage = `url("${settings.bg}")`;
+      coverEl.style.backgroundImage = `url("${settings.bg}")`;
+      coverEl.classList.add("has-bg");
+    } else {
+      document.body.style.backgroundImage = "none";
+      coverEl.style.backgroundImage = "linear-gradient(135deg, #d7b29d, #9f8170)";
+      coverEl.classList.remove("has-bg");
+    }
+
     const bgmBox = document.getElementById("bgmContainer");
     const embed = getYoutubeEmbed(settings.bgm);
     if (embed) {
@@ -552,16 +694,17 @@
   function render() {
     const sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     document.getElementById("statCount").textContent = `${sorted.length} 場`;
+    document.getElementById("coverMeta").textContent = `已收藏 ${sorted.length} 場回憶`;
     const total = sorted.reduce((s, r) => s + (Number(r.price) || 0), 0);
     document.getElementById("statTotal").textContent = `HK$ ${total.toLocaleString()}`;
 
     // Posters
     const pEl = document.getElementById("tab-posters");
     if (!sorted.length) {
-      pEl.innerHTML = `<div class="card empty">暫時未有紀錄，撳右上角「➕ 新增紀錄」開始啦！</div>`;
+      pEl.innerHTML = `<div class="card glass empty">暫時未有紀錄，撳右上角「➕ 新增紀錄」開始啦！</div>`;
     } else {
       pEl.innerHTML = `<div class="poster-grid">` + sorted.map(r => `
-        <div class="poster-item" onclick="openModal('${r.id}')">
+        <div class="poster-item glass" onclick="openModal('${r.id}')">
           ${r.poster ? `<img class="poster-img" src="${r.poster}" alt="${r.title}" />` : `<div class="poster-img">🎫</div>`}
           <div class="poster-info">
             <div class="poster-artist">${r.artist}</div>
@@ -574,12 +717,12 @@
     // Details
     const dEl = document.getElementById("tab-details");
     if (!sorted.length) {
-      dEl.innerHTML = `<div class="card empty">暫時未有紀錄。</div>`;
+      dEl.innerHTML = `<div class="card glass empty">暫時未有紀錄。</div>`;
     } else {
       dEl.innerHTML = sorted.map(r => {
         const yt = getYoutubeEmbed(r.youtube);
         return `
-        <details class="record-card">
+        <details class="record-card glass">
           <summary>
             <span>📅 ${r.date || ""} ｜ ${r.artist} - ${r.title}</span>
             <span style="color:var(--muted); font-weight:400;">HK$ ${Number(r.price || 0).toLocaleString()}</span>
@@ -603,13 +746,13 @@
     // Stats
     const sEl = document.getElementById("tab-stats");
     if (!sorted.length) {
-      sEl.innerHTML = `<div class="card empty">有紀錄之後就會顯示統計圖表。</div>`;
+      sEl.innerHTML = `<div class="card glass empty">有紀錄之後就會顯示統計圖表。</div>`;
     } else {
       const counts = {};
       sorted.forEach(r => counts[r.artist] = (counts[r.artist] || 0) + 1);
       const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
       const max = entries[0][1];
-      sEl.innerHTML = `<div class="card"><h3 style="margin-top:0;">演出者觀看場數</h3>` +
+      sEl.innerHTML = `<div class="card glass"><h3 style="margin-top:0;">演出者觀看場數</h3>` +
         entries.map(([name, c]) => `
           <div class="bar-row">
             <div class="bar-label"><span>${name}</span><span>${c} 場</span></div>
