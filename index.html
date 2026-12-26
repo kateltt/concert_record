@@ -191,7 +191,7 @@
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       overflow-x: auto;
       padding-bottom: 4px;
     }
@@ -207,6 +207,43 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    /* 年份、國家/地區篩選 & 排序工具列 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .filter-bar select {
+      width: auto;
+      min-width: 118px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      background: var(--card-strong);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+    }
+    .sort-toggle {
+      padding: 7px 12px;
+      font-size: 0.88rem;
+    }
+
+    /* 年份分組標題 */
+    .year-header {
+      display: inline-block;
+      margin: 18px 0 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .year-group:first-child .year-header {
+      margin-top: 2px;
     }
 
     .panel { display: none; }
@@ -450,6 +487,17 @@
       <button class="tab-btn" onclick="switchTab('stats', this)">📊 統計排行</button>
     </div>
 
+    <!-- Filter & Sort Bar -->
+    <div class="filter-bar">
+      <select id="yearFilter" onchange="onYearChange(this.value)">
+        <option value="all">全部年份</option>
+      </select>
+      <select id="regionFilter" onchange="onRegionChange(this.value)">
+        <option value="all">全部國家/地區</option>
+      </select>
+      <button class="btn-outline sort-toggle" id="sortToggleBtn" onclick="toggleSortOrder()">📅 由遠到近 (舊→新)</button>
+    </div>
+
     <div id="tab-posters" class="panel active"></div>
     <div id="tab-details" class="panel"></div>
     <div id="tab-stats" class="panel"></div>
@@ -491,10 +539,28 @@
         <input type="text" id="fTitle" placeholder="例如：CONTINUE" />
       </div>
       <div>
-        <label>地點</label>
-        <input type="text" id="fVenue" placeholder="例如：Jangchung Arena, Seoul" />
+        <label>國家 / 地區</label>
+        <select id="fRegion">
+          <option value="香港">香港</option>
+          <option value="澳門">澳門</option>
+          <option value="台灣">台灣</option>
+          <option value="韓國">韓國</option>
+          <option value="日本">日本</option>
+          <option value="中國內地">中國內地</option>
+          <option value="泰國">泰國</option>
+          <option value="新加坡">新加坡</option>
+          <option value="馬來西亞">馬來西亞</option>
+          <option value="英國">英國</option>
+          <option value="美國">美國</option>
+          <option value="歐洲">歐洲</option>
+          <option value="其他">其他</option>
+        </select>
       </div>
       <div>
+        <label>場館 / 地點</label>
+        <input type="text" id="fVenue" placeholder="例如：Jangchung Arena, Seoul" />
+      </div>
+      <div class="full">
         <label>座位</label>
         <input type="text" id="fSeat" placeholder="例如：5th row" />
       </div>
@@ -528,9 +594,57 @@
   let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
   let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
   let tempPosterData = "";
+  let selectedYear = "all";
+  let selectedRegion = "all";
+  let sortOrder = settings.sortOrder || "asc"; // 預設由遠到近 (asc)
 
   function getDefaultCurrency() {
     return settings.currency || "HK$";
+  }
+
+  function onYearChange(val) {
+    selectedYear = val;
+    render();
+  }
+
+  function onRegionChange(val) {
+    selectedRegion = val;
+    render();
+  }
+
+  function toggleSortOrder() {
+    sortOrder = sortOrder === "asc" ? "desc" : "asc";
+    settings.sortOrder = sortOrder;
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    render();
+  }
+
+  function updateSortButton() {
+    const btn = document.getElementById("sortToggleBtn");
+    btn.textContent = sortOrder === "asc" ? "📅 由遠到近 (舊→新)" : "📅 由近到遠 (新→舊)";
+  }
+
+  function updateFilterOptions() {
+    // 年份選項
+    const ySel = document.getElementById("yearFilter");
+    const years = [...new Set(records.map(r => (r.date || "").slice(0, 4)).filter(Boolean))];
+    years.sort((a, b) => sortOrder === "asc" ? a.localeCompare(b) : b.localeCompare(a));
+    if (selectedYear !== "all" && !years.includes(selectedYear)) {
+      selectedYear = "all";
+    }
+    ySel.innerHTML = `<option value="all">全部年份</option>` +
+      years.map(y => `<option value="${y}">${y} 年</option>`).join("");
+    ySel.value = selectedYear;
+
+    // 國家/地區選項
+    const rSel = document.getElementById("regionFilter");
+    const regions = [...new Set(records.map(r => r.region).filter(Boolean))];
+    if (selectedRegion !== "all" && !regions.includes(selectedRegion)) {
+      selectedRegion = "all";
+    }
+    rSel.innerHTML = `<option value="all">全部國家/地區</option>` +
+      regions.map(rg => `<option value="${rg}">${rg}</option>`).join("");
+    rSel.value = selectedRegion;
   }
 
   function openBook() {
@@ -683,6 +797,7 @@
       document.getElementById("fPrice").value = r.price || 0;
       document.getElementById("fArtist").value = r.artist || "";
       document.getElementById("fTitle").value = r.title || "";
+      document.getElementById("fRegion").value = r.region || "香港";
       document.getElementById("fVenue").value = r.venue || "";
       document.getElementById("fSeat").value = r.seat || "";
       document.getElementById("fPosterUrl").value = r.poster && r.poster.startsWith("http") ? r.poster : "";
@@ -697,6 +812,7 @@
       document.getElementById("fPrice").value = 0;
       document.getElementById("fArtist").value = "";
       document.getElementById("fTitle").value = "";
+      document.getElementById("fRegion").value = "香港";
       document.getElementById("fVenue").value = "";
       document.getElementById("fSeat").value = "";
       document.getElementById("fPosterUrl").value = "";
@@ -726,6 +842,7 @@
       price: Number(document.getElementById("fPrice").value) || 0,
       artist,
       title,
+      region: document.getElementById("fRegion").value,
       venue: document.getElementById("fVenue").value.trim(),
       seat: document.getElementById("fSeat").value.trim(),
       poster: posterUrl || tempPosterData || "",
@@ -766,6 +883,7 @@
         }
         if (data.settings) {
           settings = data.settings;
+          sortOrder = settings.sortOrder || "asc";
           localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
           applySettings();
         }
@@ -778,15 +896,52 @@
     reader.readAsText(file);
   }
 
+  function renderPosterCard(r) {
+    return `
+      <div class="poster-item glass" onclick="openModal('${r.id}')">
+        ${r.poster ? `<img class="poster-img" src="${r.poster}" alt="${r.title}" />` : `<div class="poster-img">🎫</div>`}
+        <div class="poster-info">
+          <div class="poster-meta">${r.date || ""}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBarSection(title, counts) {
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    if (!entries.length) return "";
+    const max = entries[0][1];
+    return `<div class="card glass"><h3 style="margin-top:0;">${title}</h3>` +
+      entries.map(([name, c]) => `
+        <div class="bar-row">
+          <div class="bar-label"><span>${name}</span><span>${c} 場</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(c/max)*100}%"></div></div>
+        </div>
+      `).join("") + `</div>`;
+  }
+
   function render() {
+    updateSortButton();
+    updateFilterOptions();
+
     const defaultCur = getDefaultCurrency();
-    const sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    document.getElementById("statCount").textContent = `${sorted.length} 場`;
-    document.getElementById("coverMeta").textContent = `已收藏 ${sorted.length} 場回憶`;
+    const sorted = [...records].sort((a, b) =>
+      sortOrder === "asc"
+        ? (a.date || "").localeCompare(b.date || "")
+        : (b.date || "").localeCompare(a.date || "")
+    );
+    const filtered = sorted.filter(r => {
+      const matchYear = selectedYear === "all" || (r.date || "").startsWith(selectedYear);
+      const matchRegion = selectedRegion === "all" || r.region === selectedRegion;
+      return matchYear && matchRegion;
+    });
+
+    document.getElementById("coverMeta").textContent = `已收藏 ${records.length} 場回憶`;
+    document.getElementById("statCount").textContent = `${filtered.length} 場`;
 
     // 按貨幣分類加總總花費
     const totalsByCurrency = {};
-    sorted.forEach(r => {
+    filtered.forEach(r => {
       const c = r.currency || defaultCur;
       totalsByCurrency[c] = (totalsByCurrency[c] || 0) + (Number(r.price) || 0);
     });
@@ -803,27 +958,36 @@
       totalEl.innerHTML = totalEntries.map(([c, sum]) => `${c} ${sum.toLocaleString()}`).join("<br/>");
     }
 
-    // Posters（自動按日期由新到舊排，淨係顯示海報同置中日期）
+    // Posters（按年份分組，淨係顯示海報同置中日期）
     const pEl = document.getElementById("tab-posters");
-    if (!sorted.length) {
-      pEl.innerHTML = `<div class="card glass empty">暫時未有紀錄，撳右上角「➕ 新增紀錄」開始啦！</div>`;
-    } else {
-      pEl.innerHTML = `<div class="poster-grid">` + sorted.map(r => `
-        <div class="poster-item glass" onclick="openModal('${r.id}')">
-          ${r.poster ? `<img class="poster-img" src="${r.poster}" alt="${r.title}" />` : `<div class="poster-img">🎫</div>`}
-          <div class="poster-info">
-            <div class="poster-meta">${r.date || ""}</div>
-          </div>
+    if (!filtered.length) {
+      pEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
+    } else if (selectedYear === "all") {
+      const groups = {};
+      filtered.forEach(r => {
+        const y = (r.date || "").slice(0, 4) || "未分類年份";
+        if (!groups[y]) groups[y] = [];
+        groups[y].push(r);
+      });
+      const yearKeys = Object.keys(groups).sort((a, b) =>
+        sortOrder === "asc" ? a.localeCompare(b) : b.localeCompare(a)
+      );
+      pEl.innerHTML = yearKeys.map(y => `
+        <div class="year-group">
+          <div class="year-header glass">${y === "未分類年份" ? y : `${y} 年`}（${groups[y].length} 場）</div>
+          <div class="poster-grid">${groups[y].map(renderPosterCard).join("")}</div>
         </div>
-      `).join("") + `</div>`;
+      `).join("");
+    } else {
+      pEl.innerHTML = `<div class="poster-grid">${filtered.map(renderPosterCard).join("")}</div>`;
     }
 
     // Details
     const dEl = document.getElementById("tab-details");
-    if (!sorted.length) {
-      dEl.innerHTML = `<div class="card glass empty">暫時未有紀錄。</div>`;
+    if (!filtered.length) {
+      dEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
     } else {
-      dEl.innerHTML = sorted.map(r => {
+      dEl.innerHTML = filtered.map(r => {
         const yt = getYoutubeEmbed(r.youtube);
         const cur = r.currency || defaultCur;
         return `
@@ -835,7 +999,11 @@
           <div class="record-body">
             <div>${r.poster ? `<img src="${r.poster}" />` : `<div class="poster-img" style="border-radius:10px;">🎫</div>`}</div>
             <div>
-              <p style="margin-top:0;"><b>地點：</b>${r.venue || "—"}<br/><b>座位：</b>${r.seat || "—"}</p>
+              <p style="margin-top:0;">
+                <b>國家 / 地區：</b>${r.region || "—"}<br/>
+                <b>場館 / 地點：</b>${r.venue || "—"}<br/>
+                <b>座位：</b>${r.seat || "—"}
+              </p>
               ${r.notes ? `<p style="white-space:pre-wrap;"><b>當日感受：</b><br/>${r.notes}</p>` : ""}
               ${yt ? `<iframe class="yt-frame" src="${yt}" allowfullscreen></iframe>` : ""}
               <div style="margin-top:12px; display:flex; gap:8px;">
@@ -850,20 +1018,19 @@
 
     // Stats
     const sEl = document.getElementById("tab-stats");
-    if (!sorted.length) {
+    if (!filtered.length) {
       sEl.innerHTML = `<div class="card glass empty">有紀錄之後就會顯示統計圖表。</div>`;
     } else {
-      const counts = {};
-      sorted.forEach(r => counts[r.artist] = (counts[r.artist] || 0) + 1);
-      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-      const max = entries[0][1];
-      sEl.innerHTML = `<div class="card glass"><h3 style="margin-top:0;">演出者觀看場數</h3>` +
-        entries.map(([name, c]) => `
-          <div class="bar-row">
-            <div class="bar-label"><span>${name}</span><span>${c} 場</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${(c/max)*100}%"></div></div>
-          </div>
-        `).join("") + `</div>`;
+      const artistCounts = {};
+      const regionCounts = {};
+      filtered.forEach(r => {
+        artistCounts[r.artist] = (artistCounts[r.artist] || 0) + 1;
+        const rg = r.region || "未填寫";
+        regionCounts[rg] = (regionCounts[rg] || 0) + 1;
+      });
+      sEl.innerHTML =
+        renderBarSection("演出者觀看場數", artistCounts) +
+        renderBarSection("國家 / 地區分佈", regionCounts);
     }
   }
 
