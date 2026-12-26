@@ -7,13 +7,15 @@
   <style>
     :root {
       --bg: #faf6f0;
-      --card: rgba(255, 255, 255, 0.62);
-      --card-strong: rgba(255, 255, 255, 0.78);
+      --card-alpha: 0.62;
+      --card-blur: 0px;
+      --card: rgba(255, 255, 255, var(--card-alpha));
+      --card-strong: rgba(255, 255, 255, 0.82);
       --text: #2e241f;
       --muted: #4f4138;
       --accent: #c07a5a;
       --accent-hover: #a86446;
-      --border: rgba(255, 255, 255, 0.75);
+      --border: rgba(255, 255, 255, 0.72);
       --danger: #c94a4a;
     }
     * { box-sizing: border-box; }
@@ -28,7 +30,7 @@
       min-height: 100vh;
     }
 
-    /* ── Book Cover Opening Page (無磨砂、清晰背景) ── */
+    /* ── Book Cover Opening Page ── */
     #coverPage {
       position: fixed;
       inset: 0;
@@ -64,6 +66,8 @@
       width: 100%;
       border-radius: 22px;
       background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
       border: 1px solid rgba(255, 255, 255, 0.65);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
       color: #fff;
@@ -113,10 +117,10 @@
       transform: translateY(-2px);
     }
 
-    /* ── Main App Layer (極淺遮罩，背景清晰突出) ── */
+    /* ── Main App Layer ── */
     .bg-overlay {
       min-height: 100vh;
-      background: rgba(255, 252, 247, 0.12);
+      background: rgba(255, 252, 247, 0.10);
       padding-bottom: 60px;
     }
     .container {
@@ -134,6 +138,8 @@
       padding: 14px 18px;
       border-radius: 16px;
       background: var(--card);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
       border: 1px solid var(--border);
     }
     h1 { margin: 0; font-size: 1.6rem; }
@@ -155,13 +161,15 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.92); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.94); }
     .btn-danger { background: var(--danger); }
     .btn-danger:hover { background: #a83a3a; }
 
-    /* 清透卡片（無磨砂） */
+    /* 動態透明度＋磨砂卡片 */
     .glass {
       background: var(--card);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
       border: 1px solid var(--border);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
@@ -190,6 +198,8 @@
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
       white-space: nowrap;
     }
     .tab-btn.active {
@@ -207,14 +217,23 @@
       margin-bottom: 14px;
     }
 
-    /* Poster Grid */
+    /* Poster Grid (手機版一行 3 個) */
     .poster-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 14px;
     }
+    @media (max-width: 640px) {
+      .poster-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .poster-info { padding: 6px; }
+      .poster-artist { font-size: 0.8rem; }
+      .poster-meta { font-size: 0.68rem; line-height: 1.25; }
+    }
     .poster-item {
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.15s;
@@ -232,8 +251,8 @@
       font-size: 2rem;
     }
     .poster-info { padding: 10px 12px; }
-    .poster-artist { font-weight: 700; font-size: 0.98rem; }
-    .poster-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .poster-artist { font-weight: 700; font-size: 0.98rem; word-break: break-word; }
+    .poster-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; line-height: 1.35; word-break: break-word; }
 
     /* Detail List */
     details.record-card {
@@ -280,15 +299,20 @@
     }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-    input, textarea {
+    input[type="text"], input[type="date"], input[type="number"], input[type="file"], select, textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid #dfd3c6;
       border-radius: 9px;
       font-size: 0.95rem;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text);
       font-family: inherit;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
     textarea { min-height: 85px; resize: vertical; }
 
@@ -343,7 +367,7 @@
       </div>
       <div class="top-actions">
         <button onclick="openModal()">➕ 新增紀錄</button>
-        <button class="btn-outline" onclick="toggleSettings()">🎨 背景 / 歌</button>
+        <button class="btn-outline" onclick="toggleSettings()">🎨 外觀 / 歌</button>
         <button class="btn-outline" onclick="showCover()">📕 封面</button>
         <button class="btn-outline" onclick="exportData()">💾 匯出</button>
         <button class="btn-outline" onclick="document.getElementById('importFile').click()">📂 匯入</button>
@@ -362,17 +386,38 @@
           <label>封面副標題</label>
           <input type="text" id="settingSub" placeholder="收藏每一場令心跳加速嘅夜晚" />
         </div>
-        <div class="full">
+        <div>
+          <label>顯示貨幣</label>
+          <select id="settingCurrency" onchange="previewAppearance()">
+            <option value="HK$">HK$ (港幣)</option>
+            <option value="KRW ₩">KRW ₩ (韓元)</option>
+            <option value="NT$">NT$ (台幣)</option>
+            <option value="JPY ¥">JPY ¥ (日圓)</option>
+            <option value="US$">US$ (美元)</option>
+            <option value="CNY ¥">CNY ¥ (人民幣)</option>
+            <option value="S$">S$ (新加坡元)</option>
+            <option value="€">€ (歐元)</option>
+          </select>
+        </div>
+        <div>
           <label>YouTube 背景歌連結 (選填)</label>
           <input type="text" id="settingBgm" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div>
+          <label>卡片透明度（越低背景越出）：<b id="opacityVal">62%</b></label>
+          <input type="range" id="settingOpacity" min="15" max="95" value="62" oninput="previewAppearance()" />
+        </div>
+        <div>
+          <label>磨砂模糊度（0 = 無磨砂）：<b id="blurVal">0px</b></label>
+          <input type="range" id="settingBlur" min="0" max="20" value="0" oninput="previewAppearance()" />
         </div>
         <div class="full">
           <label>上傳自訂背景 / 封面圖片 (自動儲於本機)</label>
           <input type="file" id="settingBgFile" accept="image/*" onchange="handleBgUpload(event)" />
         </div>
       </div>
-      <div style="margin-top:12px; display:flex; gap:8px;">
-        <button onclick="saveSettings()">儲存個人化設定</button>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button onclick="saveSettings()">💾 儲存個人化設定</button>
         <button class="btn-outline" onclick="resetBg()">重設背景圖</button>
       </div>
     </div>
@@ -415,7 +460,7 @@
         <input type="date" id="fDate" />
       </div>
       <div>
-        <label>票價 (HK$)</label>
+        <label id="fPriceLabel">票價 (HK$)</label>
         <input type="number" id="fPrice" min="0" step="10" value="0" />
       </div>
       <div>
@@ -464,6 +509,10 @@
   let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
   let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
   let tempPosterData = "";
+
+  function getCurrency() {
+    return settings.currency || "HK$";
+  }
 
   function openBook() {
     document.getElementById("coverPage").classList.add("hidden");
@@ -525,15 +574,32 @@
     el.style.display = el.style.display === "none" ? "block" : "none";
     document.getElementById("settingTitle").value = settings.title || "🎫 我的追星紀錄";
     document.getElementById("settingSub").value = settings.sub || "收藏每一場令心跳加速嘅夜晚";
+    document.getElementById("settingCurrency").value = getCurrency();
+    document.getElementById("settingOpacity").value = settings.opacity ?? 62;
+    document.getElementById("settingBlur").value = settings.blur ?? 0;
     document.getElementById("settingBgm").value = settings.bgm || "";
+    previewAppearance();
+  }
+
+  function previewAppearance() {
+    const op = Number(document.getElementById("settingOpacity").value);
+    const bl = Number(document.getElementById("settingBlur").value);
+    document.getElementById("opacityVal").textContent = `${op}%`;
+    document.getElementById("blurVal").textContent = `${bl}px`;
+    document.documentElement.style.setProperty("--card-alpha", (op / 100).toFixed(2));
+    document.documentElement.style.setProperty("--card-blur", `${bl}px`);
   }
 
   function saveSettings() {
     settings.title = document.getElementById("settingTitle").value.trim() || "🎫 我的追星紀錄";
     settings.sub = document.getElementById("settingSub").value.trim() || "收藏每一場令心跳加速嘅夜晚";
+    settings.currency = document.getElementById("settingCurrency").value;
+    settings.opacity = Number(document.getElementById("settingOpacity").value);
+    settings.blur = Number(document.getElementById("settingBlur").value);
     settings.bgm = document.getElementById("settingBgm").value.trim();
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     applySettings();
+    render();
     document.getElementById("settingsCard").style.display = "none";
   }
 
@@ -546,6 +612,12 @@
   function applySettings() {
     const title = settings.title || "🎫 我的追星紀錄";
     const sub = settings.sub || "收藏每一場令心跳加速嘅夜晚";
+    const op = settings.opacity ?? 62;
+    const bl = settings.blur ?? 0;
+
+    document.documentElement.style.setProperty("--card-alpha", (op / 100).toFixed(2));
+    document.documentElement.style.setProperty("--card-blur", `${bl}px`);
+
     document.getElementById("pageTitle").textContent = title;
     document.getElementById("coverTitle").textContent = title;
     document.getElementById("coverSub").textContent = sub;
@@ -582,6 +654,7 @@
   function openModal(id = null) {
     tempPosterData = "";
     document.getElementById("fPosterFile").value = "";
+    document.getElementById("fPriceLabel").textContent = `票價 (${getCurrency()})`;
     if (id) {
       const r = records.find(x => x.id === id);
       if (!r) return;
@@ -685,11 +758,12 @@
   }
 
   function render() {
+    const cur = getCurrency();
     const sorted = [...records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     document.getElementById("statCount").textContent = `${sorted.length} 場`;
     document.getElementById("coverMeta").textContent = `已收藏 ${sorted.length} 場回憶`;
     const total = sorted.reduce((s, r) => s + (Number(r.price) || 0), 0);
-    document.getElementById("statTotal").textContent = `HK$ ${total.toLocaleString()}`;
+    document.getElementById("statTotal").textContent = `${cur} ${total.toLocaleString()}`;
 
     // Posters
     const pEl = document.getElementById("tab-posters");
@@ -701,7 +775,7 @@
           ${r.poster ? `<img class="poster-img" src="${r.poster}" alt="${r.title}" />` : `<div class="poster-img">🎫</div>`}
           <div class="poster-info">
             <div class="poster-artist">${r.artist}</div>
-            <div class="poster-meta">${r.title}<br/>📅 ${r.date || ""} ｜ HK$ ${Number(r.price || 0).toLocaleString()}</div>
+            <div class="poster-meta">${r.title}<br/>📅 ${r.date || ""} ｜ ${cur} ${Number(r.price || 0).toLocaleString()}</div>
           </div>
         </div>
       `).join("") + `</div>`;
@@ -718,7 +792,7 @@
         <details class="record-card glass">
           <summary>
             <span>📅 ${r.date || ""} ｜ ${r.artist} - ${r.title}</span>
-            <span style="color:var(--muted); font-weight:400;">HK$ ${Number(r.price || 0).toLocaleString()}</span>
+            <span style="color:var(--muted); font-weight:400;">${cur} ${Number(r.price || 0).toLocaleString()}</span>
           </summary>
           <div class="record-body">
             <div>${r.poster ? `<img src="${r.poster}" />` : `<div class="poster-img" style="border-radius:10px;">🎫</div>`}</div>
