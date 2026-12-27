@@ -477,6 +477,9 @@
             <div id="iconPreviewBox" class="icon-preview">🎫</div>
             <input type="file" id="settingIconFile" accept="image/*" onchange="handleIconUpload(event)" />
           </div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px; line-height:1.4;">
+            💡 小提示：如想將自訂圖示加入 iPhone 桌面，一般只限 <b>Safari</b>（或使用 iPhone 內建「捷徑」App）；Firefox 通常未能直接套用自訂桌面圖示。
+          </div>
         </div>
         <div>
           <label>預設貨幣（新增紀錄時自動選取）</label>
@@ -843,7 +846,6 @@
     document.getElementById("coverTitle").textContent = title;
     document.getElementById("coverSub").textContent = sub;
 
-    // 動態更新 Icon（分頁 Favicon、Apple Touch Icon、頁面預覽及標題旁圖示）
     const fav = document.getElementById("dynamicFavicon");
     const apple = document.getElementById("dynamicAppleIcon");
     const headerIcon = document.getElementById("headerIconImg");
