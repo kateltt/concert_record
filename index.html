@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🎫 我的追星紀錄</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
   <style>
     :root {
       --bg: #faf6f0;
@@ -142,6 +144,19 @@
       -webkit-backdrop-filter: blur(var(--card-blur));
       border: 1px solid var(--border);
     }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: none;
+    }
     h1 { margin: 0; font-size: 1.6rem; }
     .subtitle { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -253,6 +268,25 @@
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 14px;
+    }
+
+    .icon-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-preview {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #dfd3c6;
+      background: rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
     }
 
     /* Poster Grid (手機版一行 3 個) */
@@ -405,9 +439,12 @@
 <div class="bg-overlay">
   <div class="container">
     <header>
-      <div>
-        <h1 id="pageTitle">🎫 我的追星紀錄</h1>
-        <p class="subtitle">所有資料自動儲存於你的裝置，私密且免登入</p>
+      <div class="header-brand">
+        <img id="headerIconImg" class="header-icon" alt="App Icon" />
+        <div>
+          <h1 id="pageTitle">🎫 我的追星紀錄</h1>
+          <p class="subtitle">所有資料自動儲存於你的裝置，私密且免登入</p>
+        </div>
       </div>
       <div class="top-actions">
         <button onclick="openModal()">➕ 新增紀錄</button>
@@ -427,8 +464,19 @@
           <input type="text" id="settingTitle" placeholder="🎫 我的追星紀錄" />
         </div>
         <div>
+          <label>App / 瀏覽器分頁名稱</label>
+          <input type="text" id="settingAppName" placeholder="留空則跟隨書名" />
+        </div>
+        <div class="full">
           <label>封面副標題</label>
           <input type="text" id="settingSub" placeholder="收藏每一場令心跳加速嘅夜晚" />
+        </div>
+        <div class="full">
+          <label>自訂 App 圖示 / Icon（建議正方形圖片，自動儲於本機）</label>
+          <div class="icon-preview-row">
+            <div id="iconPreviewBox" class="icon-preview">🎫</div>
+            <input type="file" id="settingIconFile" accept="image/*" onchange="handleIconUpload(event)" />
+          </div>
         </div>
         <div>
           <label>預設貨幣（新增紀錄時自動選取）</label>
@@ -462,6 +510,7 @@
       </div>
       <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
         <button onclick="saveSettings()">💾 儲存個人化設定</button>
+        <button class="btn-outline" onclick="resetIcon()">重設圖示</button>
         <button class="btn-outline" onclick="resetBg()">重設背景圖</button>
       </div>
     </div>
@@ -596,7 +645,7 @@
   let tempPosterData = "";
   let selectedYear = "all";
   let selectedRegion = "all";
-  let sortOrder = settings.sortOrder || "asc"; // 預設由遠到近 (asc)
+  let sortOrder = settings.sortOrder || "asc";
 
   function getDefaultCurrency() {
     return settings.currency || "HK$";
@@ -625,7 +674,6 @@
   }
 
   function updateFilterOptions() {
-    // 年份選項
     const ySel = document.getElementById("yearFilter");
     const years = [...new Set(records.map(r => (r.date || "").slice(0, 4)).filter(Boolean))];
     years.sort((a, b) => sortOrder === "asc" ? a.localeCompare(b) : b.localeCompare(a));
@@ -636,7 +684,6 @@
       years.map(y => `<option value="${y}">${y} 年</option>`).join("");
     ySel.value = selectedYear;
 
-    // 國家/地區選項
     const rSel = document.getElementById("regionFilter");
     const regions = [...new Set(records.map(r => r.region).filter(Boolean))];
     if (selectedRegion !== "all" && !regions.includes(selectedRegion)) {
@@ -683,6 +730,26 @@
     reader.readAsDataURL(file);
   }
 
+  function compressSquareIcon(file, size, callback) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        callback(canvas.toDataURL("image/png"));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
   function handlePosterUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -702,10 +769,28 @@
     });
   }
 
+  function handleIconUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    compressSquareIcon(file, 192, dataUrl => {
+      settings.icon = dataUrl;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      applySettings();
+    });
+  }
+
+  function resetIcon() {
+    delete settings.icon;
+    document.getElementById("settingIconFile").value = "";
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    applySettings();
+  }
+
   function toggleSettings() {
     const el = document.getElementById("settingsCard");
     el.style.display = el.style.display === "none" ? "block" : "none";
     document.getElementById("settingTitle").value = settings.title || "🎫 我的追星紀錄";
+    document.getElementById("settingAppName").value = settings.appName || "";
     document.getElementById("settingSub").value = settings.sub || "收藏每一場令心跳加速嘅夜晚";
     document.getElementById("settingCurrency").value = getDefaultCurrency();
     document.getElementById("settingOpacity").value = settings.opacity ?? 62;
@@ -725,6 +810,7 @@
 
   function saveSettings() {
     settings.title = document.getElementById("settingTitle").value.trim() || "🎫 我的追星紀錄";
+    settings.appName = document.getElementById("settingAppName").value.trim();
     settings.sub = document.getElementById("settingSub").value.trim() || "收藏每一場令心跳加速嘅夜晚";
     settings.currency = document.getElementById("settingCurrency").value;
     settings.opacity = Number(document.getElementById("settingOpacity").value);
@@ -744,6 +830,7 @@
 
   function applySettings() {
     const title = settings.title || "🎫 我的追星紀錄";
+    const appName = settings.appName || title;
     const sub = settings.sub || "收藏每一場令心跳加速嘅夜晚";
     const op = settings.opacity ?? 62;
     const bl = settings.blur ?? 0;
@@ -751,9 +838,29 @@
     document.documentElement.style.setProperty("--card-alpha", (op / 100).toFixed(2));
     document.documentElement.style.setProperty("--card-blur", `${bl}px`);
 
+    document.title = appName;
     document.getElementById("pageTitle").textContent = title;
     document.getElementById("coverTitle").textContent = title;
     document.getElementById("coverSub").textContent = sub;
+
+    // 動態更新 Icon（分頁 Favicon、Apple Touch Icon、頁面預覽及標題旁圖示）
+    const fav = document.getElementById("dynamicFavicon");
+    const apple = document.getElementById("dynamicAppleIcon");
+    const headerIcon = document.getElementById("headerIconImg");
+    const previewBox = document.getElementById("iconPreviewBox");
+    if (settings.icon) {
+      fav.href = settings.icon;
+      apple.href = settings.icon;
+      headerIcon.src = settings.icon;
+      headerIcon.style.display = "block";
+      previewBox.innerHTML = `<img src="${settings.icon}" style="width:100%;height:100%;object-fit:cover;border-radius:9px;" alt="icon" />`;
+    } else {
+      fav.href = "";
+      apple.href = "";
+      headerIcon.src = "";
+      headerIcon.style.display = "none";
+      previewBox.innerHTML = "🎫";
+    }
 
     const coverEl = document.getElementById("coverPage");
     if (settings.bg) {
@@ -939,7 +1046,6 @@
     document.getElementById("coverMeta").textContent = `已收藏 ${records.length} 場回憶`;
     document.getElementById("statCount").textContent = `${filtered.length} 場`;
 
-    // 按貨幣分類加總總花費
     const totalsByCurrency = {};
     filtered.forEach(r => {
       const c = r.currency || defaultCur;
@@ -958,7 +1064,6 @@
       totalEl.innerHTML = totalEntries.map(([c, sum]) => `${c} ${sum.toLocaleString()}`).join("<br/>");
     }
 
-    // Posters（按年份分組，淨係顯示海報同置中日期）
     const pEl = document.getElementById("tab-posters");
     if (!filtered.length) {
       pEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
@@ -982,7 +1087,6 @@
       pEl.innerHTML = `<div class="poster-grid">${filtered.map(renderPosterCard).join("")}</div>`;
     }
 
-    // Details
     const dEl = document.getElementById("tab-details");
     if (!filtered.length) {
       dEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
@@ -1016,7 +1120,6 @@
       }).join("");
     }
 
-    // Stats
     const sEl = document.getElementById("tab-stats");
     if (!filtered.length) {
       sEl.innerHTML = `<div class="card glass empty">有紀錄之後就會顯示統計圖表。</div>`;
