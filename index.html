@@ -195,13 +195,52 @@
       gap: 12px;
       margin-bottom: 18px;
     }
+    .stats.single-col {
+      grid-template-columns: 1fr;
+    }
     .stat-card {
       border-radius: 14px;
       padding: 16px 20px;
     }
+    .stat-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .stat-label { font-size: 0.85rem; color: var(--muted); }
+    .eye-btn {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding: 3px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .eye-btn:hover {
+      background: rgba(0, 0, 0, 0.08);
+    }
     .stat-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; line-height: 1.35; }
     .stat-sub-totals { font-size: 0.95rem; font-weight: 600; margin-top: 4px; line-height: 1.45; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-top: 6px;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
 
     .tabs {
       display: flex;
@@ -498,6 +537,12 @@
           <label>YouTube 背景歌連結 (選填)</label>
           <input type="text" id="settingBgm" placeholder="https://www.youtube.com/watch?v=..." />
         </div>
+        <div class="full">
+          <label class="toggle-row">
+            <input type="checkbox" id="settingShowTotal" checked />
+            <span>喺主畫面保持顯示「總花費」（預設以 **** 隱藏，撳眼仔先顯示）</span>
+          </label>
+        </div>
         <div>
           <label>卡片透明度（越低背景越出）：<b id="opacityVal">62%</b></label>
           <input type="range" id="settingOpacity" min="15" max="95" value="62" oninput="previewAppearance()" />
@@ -521,14 +566,24 @@
     <div id="bgmContainer" class="bgm-box" style="display:none;"></div>
 
     <!-- Stats -->
-    <div class="stats">
+    <div class="stats" id="statsGrid">
       <div class="stat-card glass">
         <div class="stat-label">總觀看場數</div>
         <div class="stat-value" id="statCount">0 場</div>
       </div>
-      <div class="stat-card glass">
-        <div class="stat-label">總花費（按貨幣分類）</div>
-        <div class="stat-value" id="statTotal">HK$ 0</div>
+      <div class="stat-card glass" id="totalSpendingCard">
+        <div class="stat-label-row">
+          <div class="stat-label">總花費（按貨幣分類）</div>
+          <button
+            type="button"
+            class="eye-btn"
+            id="toggleTotalEye"
+            onclick="toggleTotalMask()"
+            title="顯示 / 隱藏總花費"
+            aria-label="顯示或隱藏總花費"
+          >🙈</button>
+        </div>
+        <div class="stat-value" id="statTotal">****</div>
       </div>
     </div>
 
@@ -649,9 +704,42 @@
   let selectedYear = "all";
   let selectedRegion = "all";
   let sortOrder = settings.sortOrder || "asc";
+  let isTotalVisible = false; // 每次開網頁都預設遮住銀碼
+  let cachedTotalEntries = [];
 
   function getDefaultCurrency() {
     return settings.currency || "HK$";
+  }
+
+  function toggleTotalMask() {
+    isTotalVisible = !isTotalVisible;
+    renderTotalValue();
+  }
+
+  function renderTotalValue() {
+    const defaultCur = getDefaultCurrency();
+    const totalEl = document.getElementById("statTotal");
+    const eyeBtn = document.getElementById("toggleTotalEye");
+    if (!totalEl || !eyeBtn) return;
+
+    if (!isTotalVisible) {
+      totalEl.className = "stat-value";
+      totalEl.textContent = "****";
+      eyeBtn.textContent = "🙈";
+      return;
+    }
+
+    eyeBtn.textContent = "👁️";
+    if (!cachedTotalEntries.length) {
+      totalEl.className = "stat-value";
+      totalEl.textContent = `${defaultCur} 0`;
+    } else if (cachedTotalEntries.length === 1) {
+      totalEl.className = "stat-value";
+      totalEl.textContent = `${cachedTotalEntries[0][0]} ${cachedTotalEntries[0][1].toLocaleString()}`;
+    } else {
+      totalEl.className = "stat-sub-totals";
+      totalEl.innerHTML = cachedTotalEntries.map(([c, sum]) => `${c} ${sum.toLocaleString()}`).join("<br/>");
+    }
   }
 
   function onYearChange(val) {
@@ -796,6 +884,7 @@
     document.getElementById("settingAppName").value = settings.appName || "";
     document.getElementById("settingSub").value = settings.sub || "收藏每一場令心跳加速嘅夜晚";
     document.getElementById("settingCurrency").value = getDefaultCurrency();
+    document.getElementById("settingShowTotal").checked = settings.showTotal !== false;
     document.getElementById("settingOpacity").value = settings.opacity ?? 62;
     document.getElementById("settingBlur").value = settings.blur ?? 0;
     document.getElementById("settingBgm").value = settings.bgm || "";
@@ -816,6 +905,7 @@
     settings.appName = document.getElementById("settingAppName").value.trim();
     settings.sub = document.getElementById("settingSub").value.trim() || "收藏每一場令心跳加速嘅夜晚";
     settings.currency = document.getElementById("settingCurrency").value;
+    settings.showTotal = document.getElementById("settingShowTotal").checked;
     settings.opacity = Number(document.getElementById("settingOpacity").value);
     settings.blur = Number(document.getElementById("settingBlur").value);
     settings.bgm = document.getElementById("settingBgm").value.trim();
@@ -837,9 +927,17 @@
     const sub = settings.sub || "收藏每一場令心跳加速嘅夜晚";
     const op = settings.opacity ?? 62;
     const bl = settings.blur ?? 0;
+    const showTotal = settings.showTotal !== false;
 
     document.documentElement.style.setProperty("--card-alpha", (op / 100).toFixed(2));
     document.documentElement.style.setProperty("--card-blur", `${bl}px`);
+
+    const totalCard = document.getElementById("totalSpendingCard");
+    const statsGrid = document.getElementById("statsGrid");
+    if (totalCard && statsGrid) {
+      totalCard.style.display = showTotal ? "" : "none";
+      statsGrid.classList.toggle("single-col", !showTotal);
+    }
 
     document.title = appName;
     document.getElementById("pageTitle").textContent = title;
@@ -1053,18 +1151,8 @@
       const c = r.currency || defaultCur;
       totalsByCurrency[c] = (totalsByCurrency[c] || 0) + (Number(r.price) || 0);
     });
-    const totalEntries = Object.entries(totalsByCurrency);
-    const totalEl = document.getElementById("statTotal");
-    if (!totalEntries.length) {
-      totalEl.className = "stat-value";
-      totalEl.textContent = `${defaultCur} 0`;
-    } else if (totalEntries.length === 1) {
-      totalEl.className = "stat-value";
-      totalEl.textContent = `${totalEntries[0][0]} ${totalEntries[0][1].toLocaleString()}`;
-    } else {
-      totalEl.className = "stat-sub-totals";
-      totalEl.innerHTML = totalEntries.map(([c, sum]) => `${c} ${sum.toLocaleString()}`).join("<br/>");
-    }
+    cachedTotalEntries = Object.entries(totalsByCurrency);
+    renderTotalValue();
 
     const pEl = document.getElementById("tab-posters");
     if (!filtered.length) {
