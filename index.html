@@ -485,19 +485,19 @@
           <p class="subtitle">所有資料自動儲存於你的裝置，私密且免登入</p>
         </div>
       </div>
+      <!-- 順序對齊旅行紀錄：新增紀錄 → 封面(第2) → 年度回顧 → 使用說明(尾3) → 匯出/匯入(尾2) → 設定(最尾) -->
       <div class="top-actions">
         <button onclick="openModal()">➕ 新增紀錄</button>
-        <button class="btn-outline" onclick="toggleSettings()">🎨 外觀 / 歌</button>
-        <button class="btn-outline" onclick="openGuide()">❓ 使用說明</button>
-        <button class="btn-outline" onclick="openRecapModal()">🎉 年度回顧</button>
         <button class="btn-outline" onclick="showCover()">📕 封面</button>
-        <button class="btn-outline" onclick="exportData()">💾 匯出</button>
-        <button class="btn-outline" onclick="document.getElementById('importFile').click()">📂 匯入</button>
+        <button class="btn-outline" onclick="openRecapModal()">🎉 年度回顧</button>
+        <button class="btn-outline" onclick="openGuide()">❓ 使用說明</button>
+        <button class="btn-outline" onclick="openBackupModal()">💾 匯出 / 匯入</button>
+        <button class="btn-outline" onclick="toggleSettings()">⚙️ 設定</button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
       </div>
     </header>
 
-    <!-- Personalization Panel -->
+    <!-- Settings Panel -->
     <div id="settingsCard" class="card glass" style="display:none;">
       <div class="form-grid">
         <div>
@@ -559,7 +559,7 @@
         </div>
       </div>
       <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button onclick="saveSettings()">💾 儲存個人化設定</button>
+        <button onclick="saveSettings()">💾 儲存設定</button>
         <button class="btn-outline" onclick="resetIcon()">重設圖示</button>
         <button class="btn-outline" onclick="resetBg()">重設背景圖</button>
       </div>
@@ -610,6 +610,23 @@
     <div id="tab-posters" class="panel active"></div>
     <div id="tab-details" class="panel"></div>
     <div id="tab-stats" class="panel"></div>
+  </div>
+</div>
+
+<!-- Backup (匯出 / 匯入) Modal -->
+<div id="backupModalBg" class="modal-bg" onclick="if(event.target===this) closeBackupModal()">
+  <div class="modal" style="max-width:400px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0;">💾 匯出 / 匯入備份</h2>
+      <button class="btn-outline" style="padding:4px 10px;" onclick="closeBackupModal()">✕</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--muted); margin:0 0 16px; line-height:1.5;">
+      所有追星紀錄、相片同設定都只儲於你部裝置嘅瀏覽器入面。建議定期匯出備份檔，轉新機時就可以一鍵還原。
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button onclick="exportData(); closeBackupModal();">💾 匯出備份檔 (.json)</button>
+      <button class="btn-outline" onclick="closeBackupModal(); document.getElementById('importFile').click();">📂 匯入備份檔 (.json)</button>
+    </div>
   </div>
 </div>
 
@@ -712,7 +729,7 @@
       <h3 style="margin:12px 0 4px; font-size:0.98rem;">🙈 總花費私隱保護（銀行 App 模式）</h3>
       <ul style="margin:0 0 8px; padding-left:18px;">
         <li>每次打開網頁，總花費會自動以 <b><code>****</code></b> 遮住，撳右邊 <b>🙈 / 👁️ 眼仔掣</b> 先會顯示或隱藏實際銀碼。</li>
-        <li>如果想完全收埋成格「總花費」卡片，撳 <b>「🎨 外觀 / 歌」</b> → 取消勾選 <b>「喺主畫面保持顯示『總花費』」</b> → 撳儲存。</li>
+        <li>如果想完全收埋成格「總花費」卡片，撳 <b>「⚙️ 設定」</b> → 取消勾選 <b>「喺主畫面保持顯示『總花費』」</b> → 撳儲存。</li>
       </ul>
 
       <h3 style="margin:12px 0 4px; font-size:0.98rem;">🎉 年度回顧 IG 圖</h3>
@@ -724,15 +741,15 @@
         <li>用頂部篩選列可以按<b>年份</b>或<b>國家/地區</b>篩選，並切換日期排序（舊→新 / 新→舊）。</li>
       </ul>
 
-      <h3 style="margin:12px 0 4px; font-size:0.98rem;">🎨 個人化外觀、App Icon 與背景歌</h3>
+      <h3 style="margin:12px 0 4px; font-size:0.98rem;">⚙️ 個人化外觀、App Icon 與背景歌</h3>
       <ul style="margin:0 0 8px; padding-left:18px;">
-        <li>喺 <b>「🎨 外觀 / 歌」</b> 可以改書名、分頁名稱、封面副標題、預設貨幣，仲可以拉滑桿調校<b>卡片透明度</b>同<b>磨砂模糊度</b>。</li>
+        <li>喺 <b>「⚙️ 設定」</b> 可以改書名、分頁名稱、封面副標題、預設貨幣，仲可以拉滑桿調校<b>卡片透明度</b>同<b>磨砂模糊度</b>。</li>
         <li>上傳正方形圖片做 <b>App 圖示</b>，喺 <b>iPhone Safari</b> 撳「分享 → 加入主畫面」就會好似真 App 咁顯示（Firefox 通常唔支援自訂主畫面圖示）。</li>
         <li>貼上 YouTube 連結就可以喺主畫面嵌入背景音樂。</li>
       </ul>
 
       <h3 style="margin:12px 0 4px; font-size:0.98rem;">💾 備份與轉機（非常重要）</h3>
-      <p style="margin:0;">所有紀錄、相片同設定都<b>只儲於你部裝置嘅瀏覽器入面</b>（免登入、私密）。建議間唔中撳 <b>「💾 匯出」</b> 下載 <code>.json</code> 備份檔；換新機或清除瀏覽器紀錄後，撳 <b>「📂 匯入」</b> 就可以一次過還原晒。</p>
+      <p style="margin:0;">所有紀錄、相片同設定都<b>只儲於你部裝置嘅瀏覽器入面</b>（免登入、私密）。建議間唔中撳 <b>「💾 匯出 / 匯入」</b> 下載 <code>.json</code> 備份檔；換新機或清除瀏覽器紀錄後，再匯入就可以一次過還原晒。</p>
     </div>
 
     <div style="margin-top:16px; display:flex; justify-content:flex-end;">
@@ -795,6 +812,14 @@
 
   function closeGuide() {
     document.getElementById("guideModalBg").classList.remove("open");
+  }
+
+  function openBackupModal() {
+    document.getElementById("backupModalBg").classList.add("open");
+  }
+
+  function closeBackupModal() {
+    document.getElementById("backupModalBg").classList.remove("open");
   }
 
   function getDefaultCurrency() {
