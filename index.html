@@ -32,445 +32,211 @@
       min-height: 100vh;
     }
 
-    /* ── Book Cover Opening Page ── */
     #coverPage {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
       background: linear-gradient(135deg, #d7b29d, #9f8170);
-      background-size: cover;
-      background-position: center;
+      background-size: cover; background-position: center;
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
-    #coverPage.has-bg {
-      background-color: #2e241f;
-    }
-    #coverPage.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .cover-scrim {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.10);
-    }
+    #coverPage.has-bg { background-color: #2e241f; }
+    #coverPage.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .cover-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.10); }
     .cover-card {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 46px 34px;
-      max-width: 460px;
-      width: 100%;
-      border-radius: 22px;
+      position: relative; z-index: 1; text-align: center; padding: 46px 34px;
+      max-width: 460px; width: 100%; border-radius: 22px;
       background: rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(var(--card-blur));
-      -webkit-backdrop-filter: blur(var(--card-blur));
+      backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
       border: 1px solid rgba(255, 255, 255, 0.65);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
     .cover-badge {
-      display: inline-block;
-      font-size: 0.82rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      margin-bottom: 18px;
+      display: inline-block; font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.55); margin-bottom: 18px;
     }
-    .cover-title {
-      font-size: 2.2rem;
-      margin: 0 0 10px;
-      line-height: 1.25;
-    }
-    .cover-sub {
-      font-size: 1rem;
-      margin: 0 0 26px;
-      opacity: 0.95;
-    }
-    .cover-meta {
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-      opacity: 0.95;
-    }
+    .cover-title { font-size: 2.2rem; margin: 0 0 10px; line-height: 1.25; }
+    .cover-sub { font-size: 1rem; margin: 0 0 26px; opacity: 0.95; }
+    .cover-meta { font-size: 0.9rem; margin-bottom: 24px; opacity: 0.95; }
     .cover-btn {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--text);
-      font-weight: 700;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-size: 1rem;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-      transition: transform 0.15s, background 0.2s;
-      text-shadow: none;
+      background: rgba(255, 255, 255, 0.92); color: var(--text); font-weight: 700;
+      padding: 12px 28px; border-radius: 999px; font-size: 1rem; border: none; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18); transition: transform 0.15s, background 0.2s; text-shadow: none;
     }
-    .cover-btn:hover {
-      background: #fff;
-      transform: translateY(-2px);
-    }
+    .cover-btn:hover { background: #fff; transform: translateY(-2px); }
 
-    /* ── Main App Layer ── */
-    .bg-overlay {
-      min-height: 100vh;
-      background: rgba(255, 252, 247, 0.10);
-      padding-bottom: 60px;
-    }
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px;
-    }
+    .bg-overlay { min-height: 100vh; background: rgba(255, 252, 247, 0.10); padding-bottom: 60px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px; }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: var(--card);
-      backdrop-filter: blur(var(--card-blur));
-      -webkit-backdrop-filter: blur(var(--card-blur));
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 20px; padding: 14px 18px; border-radius: 16px;
+      background: var(--card); backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
       border: 1px solid var(--border);
     }
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .header-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      display: none;
-    }
+    .header-brand { display: flex; align-items: center; gap: 12px; }
+    .header-icon { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); display: none; }
     h1 { margin: 0; font-size: 1.6rem; }
     .subtitle { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     button, .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.2s;
+      background: var(--accent); color: #fff; border: none; padding: 8px 13px; border-radius: 10px;
+      font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
     }
     button:hover { background: var(--accent-hover); }
-    .btn-outline {
-      background: var(--card-strong);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-outline { background: var(--card-strong); color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.94); }
     .btn-danger { background: var(--danger); }
     .btn-danger:hover { background: #a83a3a; }
 
-    /* 動態透明度＋磨砂卡片 */
     .glass {
-      background: var(--card);
-      backdrop-filter: blur(var(--card-blur));
-      -webkit-backdrop-filter: blur(var(--card-blur));
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      background: var(--card); backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
+      border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stats.single-col {
-      grid-template-columns: 1fr;
-    }
-    .stat-card {
-      border-radius: 14px;
-      padding: 16px 20px;
-    }
-    .stat-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .stats.single-col { grid-template-columns: 1fr; }
+    .stat-card { border-radius: 14px; padding: 16px 20px; }
+    .stat-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .stat-label { font-size: 0.85rem; color: var(--muted); }
     .eye-btn {
-      background: transparent;
-      color: var(--text);
-      border: none;
-      font-size: 1.15rem;
-      line-height: 1;
-      padding: 3px 6px;
-      border-radius: 8px;
-      cursor: pointer;
+      background: transparent; color: var(--text); border: none; font-size: 1.15rem;
+      line-height: 1; padding: 3px 6px; border-radius: 8px; cursor: pointer;
     }
-    .eye-btn:hover {
-      background: rgba(0, 0, 0, 0.08);
-    }
+    .eye-btn:hover { background: rgba(0, 0, 0, 0.08); }
     .stat-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; line-height: 1.35; }
     .stat-sub-totals { font-size: 0.95rem; font-weight: 600; margin-top: 4px; line-height: 1.45; }
 
-    .toggle-row {
+    /* ── Countdown / Days-Since Banner ── */
+    .countdown-banner {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
       cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .countdown-banner:hover {
+      background: rgba(255, 255, 255, 0.88);
+      transform: translateY(-1px);
+    }
+    .countdown-banner-text {
       font-size: 0.92rem;
       color: var(--text);
-      margin-top: 6px;
+      line-height: 1.4;
     }
-    .toggle-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin: 0;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .tab-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(var(--card-blur));
-      -webkit-backdrop-filter: blur(var(--card-blur));
-      white-space: nowrap;
-    }
-    .tab-btn.active {
+    .countdown-banner-text b { color: var(--accent-hover); }
+    .countdown-banner-pill {
+      flex-shrink: 0;
       background: var(--accent);
       color: #fff;
-      border-color: var(--accent);
-    }
-
-    /* 年份、國家/地區篩選 & 排序工具列 */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .filter-bar select {
-      width: auto;
-      min-width: 118px;
-      padding: 7px 10px;
-      font-size: 0.88rem;
-      background: var(--card-strong);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-    }
-    .sort-toggle {
-      padding: 7px 12px;
-      font-size: 0.88rem;
-    }
-
-    /* 年份分組標題 */
-    .year-header {
-      display: inline-block;
-      margin: 18px 0 10px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text);
-    }
-    .year-group:first-child .year-header {
-      margin-top: 2px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
+    .upcoming-card { border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+    .upcoming-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-weight: 700; font-size: 0.98rem; color: var(--text);
+    }
+    .upcoming-list { display: flex; flex-direction: column; gap: 8px; }
+    .upcoming-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.85);
+      cursor: pointer; transition: transform 0.12s, background 0.15s;
+    }
+    .upcoming-item:hover { background: rgba(255, 255, 255, 0.94); transform: translateY(-1px); }
+    .upcoming-info { min-width: 0; }
+    .upcoming-title { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 2px; }
+    .upcoming-meta { font-size: 0.82rem; color: var(--muted); }
+    .countdown-badge {
+      flex-shrink: 0; background: var(--accent); color: #fff; font-size: 0.78rem;
+      font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .toggle-row { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.92rem; color: var(--text); margin-top: 6px; }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur)); white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .filter-bar select {
+      width: auto; min-width: 118px; padding: 7px 10px; font-size: 0.88rem;
+      background: var(--card-strong); border: 1px solid var(--border); border-radius: 10px; color: var(--text);
+    }
+    .sort-toggle { padding: 7px 12px; font-size: 0.88rem; }
+    .year-header { display: inline-block; margin: 18px 0 10px; padding: 5px 14px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .year-group:first-child .year-header { margin-top: 2px; }
     .panel { display: none; }
     .panel.active { display: block; }
-
-    .card {
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .icon-preview-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .card { border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .icon-preview-row { display: flex; align-items: center; gap: 10px; }
     .icon-preview {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid #dfd3c6;
-      background: rgba(255, 255, 255, 0.7);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
+      width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid #dfd3c6;
+      background: rgba(255, 255, 255, 0.7); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
     }
-
-    /* Poster Grid (手機版一行 3 個) */
-    .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 14px;
-    }
+    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
     @media (max-width: 640px) {
-      .poster-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-      }
+      .poster-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .poster-info { padding: 6px; }
       .poster-artist { font-size: 0.8rem; }
       .poster-meta { font-size: 0.72rem; line-height: 1.25; }
     }
-    .poster-item {
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
+    .poster-item { border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.15s; }
     .poster-item:hover { transform: translateY(-3px); }
     .poster-img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      background: rgba(239, 231, 220, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 2rem;
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgba(239, 231, 220, 0.45);
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 2rem;
     }
     .poster-info { padding: 8px; text-align: center; }
-    .poster-artist { font-weight: 700; font-size: 0.98rem; word-break: break-word; }
     .poster-meta { font-size: 0.82rem; color: var(--muted); margin-top: 0; font-weight: 600; word-break: break-word; }
-
-    /* Detail List */
-    details.record-card {
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-    details.record-card summary {
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .record-body {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 640px) {
-      .record-body { grid-template-columns: 1fr; }
-    }
+    details.record-card { border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+    details.record-card summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .record-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.65); display: grid; grid-template-columns: 180px 1fr; gap: 16px; }
+    @media (max-width: 640px) { .record-body { grid-template-columns: 1fr; } }
     .record-body img { width: 100%; border-radius: 10px; object-fit: cover; }
-    .yt-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-
-    /* Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 640px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    .price-row {
-      display: grid;
-      grid-template-columns: 115px 1fr;
-      gap: 8px;
-    }
+    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 10px; margin-top: 10px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .price-row { display: grid; grid-template-columns: 115px 1fr; gap: 8px; }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
     input[type="text"], input[type="date"], input[type="number"], input[type="file"], select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #dfd3c6;
-      border-radius: 9px;
-      font-size: 0.95rem;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      font-family: inherit;
+      width: 100%; padding: 9px 11px; border: 1px solid #dfd3c6; border-radius: 9px;
+      font-size: 0.95rem; background: rgba(255, 255, 255, 0.9); color: var(--text); font-family: inherit;
     }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     textarea { min-height: 85px; resize: vertical; }
-
-    /* Bar Chart */
     .bar-row { margin-bottom: 10px; }
     .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
     .bar-track { background: rgba(255, 255, 255, 0.55); border-radius: 8px; height: 18px; overflow: hidden; }
     .bar-fill { background: var(--accent); height: 100%; border-radius: 8px; }
-
     .bgm-box { margin-bottom: 16px; }
     .bgm-box iframe { width: 100%; height: 180px; border: none; border-radius: 12px; }
     .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
-    .modal-bg {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.45);
-      align-items: center; justify-content: center;
-      padding: 16px; z-index: 300;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); align-items: center; justify-content: center; padding: 16px; z-index: 300; }
     .modal-bg.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
+    .modal { background: #fff; border-radius: 16px; padding: 20px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; }
   </style>
 </head>
 <body>
 
-<!-- Book Cover Opening Page -->
 <div id="coverPage">
   <div class="cover-scrim"></div>
   <div class="cover-card">
     <div class="cover-badge">Concert Diary</div>
     <h1 class="cover-title" id="coverTitle">🎫 我的追星紀錄</h1>
     <p class="cover-sub" id="coverSub">收藏每一場令心跳加速嘅夜晚</p>
-    <div class="cover-meta" id="coverMeta">已收藏 0 場回憶</div>
+    <div class="cover-meta" id="coverMeta">已完成 0 場回憶</div>
     <button class="cover-btn" onclick="openBook()">📖 翻開紀錄簿</button>
   </div>
 </div>
@@ -485,7 +251,6 @@
           <p class="subtitle">所有資料自動儲存於你的裝置，私密且免登入</p>
         </div>
       </div>
-      <!-- 順序對齊旅行紀錄：新增紀錄 → 封面(第2) → 年度回顧 → 使用說明(尾3) → 匯出/匯入(尾2) → 設定(最尾) -->
       <div class="top-actions">
         <button onclick="openModal()">➕ 新增紀錄</button>
         <button class="btn-outline" onclick="showCover()">📕 封面</button>
@@ -497,7 +262,6 @@
       </div>
     </header>
 
-    <!-- Settings Panel -->
     <div id="settingsCard" class="card glass" style="display:none;">
       <div class="form-grid">
         <div>
@@ -545,6 +309,12 @@
             <span>喺主畫面保持顯示「總花費」（預設以 **** 隱藏，撳眼仔先顯示）</span>
           </label>
         </div>
+        <div class="full">
+          <label class="toggle-row">
+            <input type="checkbox" id="settingShowCountdown" checked />
+            <span>喺主畫面顯示「倒數下一場 / 距離上次日數」</span>
+          </label>
+        </div>
         <div>
           <label>卡片透明度（越低背景越出）：<b id="opacityVal">62%</b></label>
           <input type="range" id="settingOpacity" min="15" max="95" value="62" oninput="previewAppearance()" />
@@ -567,53 +337,44 @@
 
     <div id="bgmContainer" class="bgm-box" style="display:none;"></div>
 
-    <!-- Stats -->
+    <!-- Stats（只計已完成） -->
     <div class="stats" id="statsGrid">
       <div class="stat-card glass">
-        <div class="stat-label">總觀看場數</div>
+        <div class="stat-label">總觀看場數（已完成）</div>
         <div class="stat-value" id="statCount">0 場</div>
       </div>
       <div class="stat-card glass" id="totalSpendingCard">
         <div class="stat-label-row">
-          <div class="stat-label">總花費（按貨幣分類）</div>
-          <button
-            type="button"
-            class="eye-btn"
-            id="toggleTotalEye"
-            onclick="toggleTotalMask()"
-            title="顯示 / 隱藏總花費"
-            aria-label="顯示或隱藏總花費"
-          >🙈</button>
+          <div class="stat-label">總花費（已完成，按貨幣分類）</div>
+          <button type="button" class="eye-btn" id="toggleTotalEye" onclick="toggleTotalMask()" title="顯示 / 隱藏總花費" aria-label="顯示或隱藏總花費">🙈</button>
         </div>
         <div class="stat-value" id="statTotal">****</div>
       </div>
     </div>
 
-    <!-- Tabs -->
+    <!-- Countdown / Days-Since Banner -->
+    <div id="countdownBanner" class="countdown-banner glass" style="display:none;"></div>
+
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('posters', this)">🖼️ 海報牆</button>
+      <button class="tab-btn" id="upcomingTabBtn" onclick="switchTab('upcoming', this)">⏳ 即將到來的行程</button>
       <button class="tab-btn" onclick="switchTab('details', this)">📝 紀錄明細</button>
       <button class="tab-btn" onclick="switchTab('stats', this)">📊 統計排行</button>
     </div>
 
-    <!-- Filter & Sort Bar -->
     <div class="filter-bar">
-      <select id="yearFilter" onchange="onYearChange(this.value)">
-        <option value="all">全部年份</option>
-      </select>
-      <select id="regionFilter" onchange="onRegionChange(this.value)">
-        <option value="all">全部國家/地區</option>
-      </select>
+      <select id="yearFilter" onchange="onYearChange(this.value)"><option value="all">全部年份</option></select>
+      <select id="regionFilter" onchange="onRegionChange(this.value)"><option value="all">全部國家/地區</option></select>
       <button class="btn-outline sort-toggle" id="sortToggleBtn" onclick="toggleSortOrder()">📅 由遠到近 (舊→新)</button>
     </div>
 
     <div id="tab-posters" class="panel active"></div>
+    <div id="tab-upcoming" class="panel"></div>
     <div id="tab-details" class="panel"></div>
     <div id="tab-stats" class="panel"></div>
   </div>
 </div>
 
-<!-- Backup (匯出 / 匯入) Modal -->
 <div id="backupModalBg" class="modal-bg" onclick="if(event.target===this) closeBackupModal()">
   <div class="modal" style="max-width:400px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -630,82 +391,40 @@
   </div>
 </div>
 
-<!-- Add / Edit Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle" style="margin-top:0;">➕ 新增演唱會紀錄</h2>
     <input type="hidden" id="editId" />
     <div class="form-grid">
-      <div>
-        <label>日期</label>
-        <input type="date" id="fDate" />
-      </div>
+      <div><label>日期</label><input type="date" id="fDate" /></div>
       <div>
         <label>票價及貨幣</label>
         <div class="price-row">
           <select id="fCurrency">
-            <option value="HK$">HK$</option>
-            <option value="KRW ₩">KRW ₩</option>
-            <option value="NT$">NT$</option>
-            <option value="JPY ¥">JPY ¥</option>
-            <option value="US$">US$</option>
-            <option value="CNY ¥">CNY ¥</option>
-            <option value="S$">S$</option>
-            <option value="€">€</option>
+            <option value="HK$">HK$</option><option value="KRW ₩">KRW ₩</option><option value="NT$">NT$</option>
+            <option value="JPY ¥">JPY ¥</option><option value="US$">US$</option><option value="CNY ¥">CNY ¥</option>
+            <option value="S$">S$</option><option value="€">€</option>
           </select>
           <input type="number" id="fPrice" min="0" step="10" value="0" />
         </div>
       </div>
-      <div>
-        <label>演出者 *</label>
-        <input type="text" id="fArtist" placeholder="例如：KYUHYUN" />
-      </div>
-      <div>
-        <label>演唱會名稱 *</label>
-        <input type="text" id="fTitle" placeholder="例如：CONTINUE" />
-      </div>
+      <div><label>演出者 *</label><input type="text" id="fArtist" placeholder="例如：KYUHYUN" /></div>
+      <div><label>演唱會名稱 *</label><input type="text" id="fTitle" placeholder="例如：CONTINUE" /></div>
       <div>
         <label>國家 / 地區</label>
         <select id="fRegion">
-          <option value="香港">香港</option>
-          <option value="澳門">澳門</option>
-          <option value="台灣">台灣</option>
-          <option value="韓國">韓國</option>
-          <option value="日本">日本</option>
-          <option value="中國內地">中國內地</option>
-          <option value="泰國">泰國</option>
-          <option value="新加坡">新加坡</option>
-          <option value="馬來西亞">馬來西亞</option>
-          <option value="英國">英國</option>
-          <option value="美國">美國</option>
-          <option value="歐洲">歐洲</option>
-          <option value="其他">其他</option>
+          <option value="香港">香港</option><option value="澳門">澳門</option><option value="台灣">台灣</option>
+          <option value="韓國">韓國</option><option value="日本">日本</option><option value="中國內地">中國內地</option>
+          <option value="泰國">泰國</option><option value="新加坡">新加坡</option><option value="馬來西亞">馬來西亞</option>
+          <option value="英國">英國</option><option value="美國">美國</option><option value="歐洲">歐洲</option><option value="其他">其他</option>
         </select>
       </div>
-      <div>
-        <label>場館 / 地點</label>
-        <input type="text" id="fVenue" placeholder="例如：Jangchung Arena, Seoul" />
-      </div>
-      <div class="full">
-        <label>座位</label>
-        <input type="text" id="fSeat" placeholder="例如：5th row" />
-      </div>
-      <div class="full">
-        <label>上傳海報圖片 (選填，會自動壓縮儲於本機)</label>
-        <input type="file" id="fPosterFile" accept="image/*" onchange="handlePosterUpload(event)" />
-      </div>
-      <div class="full">
-        <label>或貼上海報圖片網址 (選填)</label>
-        <input type="text" id="fPosterUrl" placeholder="https://..." />
-      </div>
-      <div class="full">
-        <label>YouTube 影片連結 (選填)</label>
-        <input type="text" id="fYoutube" placeholder="https://www.youtube.com/watch?v=..." />
-      </div>
-      <div class="full">
-        <label>當日感受 / 後記</label>
-        <textarea id="fNotes" placeholder="記錄嗰日最難忘嘅畫面..."></textarea>
-      </div>
+      <div><label>場館 / 地點</label><input type="text" id="fVenue" placeholder="例如：Jangchung Arena, Seoul" /></div>
+      <div class="full"><label>座位</label><input type="text" id="fSeat" placeholder="例如：5th row" /></div>
+      <div class="full"><label>上傳海報圖片 (選填，會自動壓縮儲於本機)</label><input type="file" id="fPosterFile" accept="image/*" onchange="handlePosterUpload(event)" /></div>
+      <div class="full"><label>或貼上海報圖片網址 (選填)</label><input type="text" id="fPosterUrl" placeholder="https://..." /></div>
+      <div class="full"><label>YouTube 影片連結 (選填)</label><input type="text" id="fYoutube" placeholder="https://www.youtube.com/watch?v=..." /></div>
+      <div class="full"><label>當日感受 / 後記</label><textarea id="fNotes" placeholder="記錄嗰日最難忘嘅畫面..."></textarea></div>
     </div>
     <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
       <button class="btn-outline" onclick="closeModal()">取消</button>
@@ -714,79 +433,45 @@
   </div>
 </div>
 
-<!-- User Manual Modal -->
 <div id="guideModalBg" class="modal-bg" onclick="if(event.target===this) closeGuide()">
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">❓ 使用說明 &amp; 設定指南</h2>
       <button class="btn-outline" style="padding:4px 10px;" onclick="closeGuide()">✕</button>
     </div>
-
     <div style="font-size:0.9rem; line-height:1.65; color:var(--text);">
-      <h3 style="margin:12px 0 4px; font-size:0.98rem;">➕ 新增與編輯紀錄</h3>
-      <p style="margin:0 0 8px;">撳右上角 <b>「➕ 新增紀錄」</b> 填寫日期、演出者、演唱會名稱、票價及貨幣、國家/地區、場館、座位與後記。海報圖片可以<b>直接上傳</b>（會自動壓縮儲於本機）或貼上網址；亦可以貼 YouTube 連結嵌入回味。</p>
-
+      <h3 style="margin:12px 0 4px; font-size:0.98rem;">⏳ 即將到來的行程 &amp; 統計範圍</h3>
+      <ul style="margin:0 0 8px; padding-left:18px;">
+        <li>日期<b>大於今日</b>嘅演唱會會自動列入 <b>「⏳ 即將到來的行程」</b> 分頁並顯示倒數日數。</li>
+        <li>主畫面統計卡下面會自動顯示<b>距離下一場倒數</b>（如果未有待開騷場次，就改為顯示<b>距離上次演唱會已過日數</b>）；可喺 <b>「⚙️ 設定」</b> 開關呢個提示列。</li>
+        <li>頂部嘅 <b>總觀看場數、總花費</b> 只計算<b>已完成</b>（日期 ≤ 今日）嘅場次。</li>
+      </ul>
       <h3 style="margin:12px 0 4px; font-size:0.98rem;">🙈 總花費私隱保護（銀行 App 模式）</h3>
-      <ul style="margin:0 0 8px; padding-left:18px;">
-        <li>每次打開網頁，總花費會自動以 <b><code>****</code></b> 遮住，撳右邊 <b>🙈 / 👁️ 眼仔掣</b> 先會顯示或隱藏實際銀碼。</li>
-        <li>如果想完全收埋成格「總花費」卡片，撳 <b>「⚙️ 設定」</b> → 取消勾選 <b>「喺主畫面保持顯示『總花費』」</b> → 撳儲存。</li>
-      </ul>
-
-      <h3 style="margin:12px 0 4px; font-size:0.98rem;">🎉 年度回顧 IG 圖</h3>
-      <p style="margin:0 0 8px;">每年 12 月／1 月（或隨時）撳 <b>「🎉 年度回顧」</b>，可揀年份同決定要唔要印上總花費，一鍵生成 <b>9:16（1080×1920）</b> 高清回顧圖放 IG Story。</p>
-
-      <h3 style="margin:12px 0 4px; font-size:0.98rem;">🖼️ 檢視、篩選與排序</h3>
-      <ul style="margin:0 0 8px; padding-left:18px;">
-        <li>可切換 <b>海報牆</b>、<b>紀錄明細</b>（撳一下展開座位與影片）同 <b>統計排行</b>。</li>
-        <li>用頂部篩選列可以按<b>年份</b>或<b>國家/地區</b>篩選，並切換日期排序（舊→新 / 新→舊）。</li>
-      </ul>
-
-      <h3 style="margin:12px 0 4px; font-size:0.98rem;">⚙️ 個人化外觀、App Icon 與背景歌</h3>
-      <ul style="margin:0 0 8px; padding-left:18px;">
-        <li>喺 <b>「⚙️ 設定」</b> 可以改書名、分頁名稱、封面副標題、預設貨幣，仲可以拉滑桿調校<b>卡片透明度</b>同<b>磨砂模糊度</b>。</li>
-        <li>上傳正方形圖片做 <b>App 圖示</b>，喺 <b>iPhone Safari</b> 撳「分享 → 加入主畫面」就會好似真 App 咁顯示（Firefox 通常唔支援自訂主畫面圖示）。</li>
-        <li>貼上 YouTube 連結就可以喺主畫面嵌入背景音樂。</li>
-      </ul>
-
-      <h3 style="margin:12px 0 4px; font-size:0.98rem;">💾 備份與轉機（非常重要）</h3>
-      <p style="margin:0;">所有紀錄、相片同設定都<b>只儲於你部裝置嘅瀏覽器入面</b>（免登入、私密）。建議間唔中撳 <b>「💾 匯出 / 匯入」</b> 下載 <code>.json</code> 備份檔；換新機或清除瀏覽器紀錄後，再匯入就可以一次過還原晒。</p>
+      <p style="margin:0 0 8px;">每次打開網頁，總花費會自動以 <b><code>****</code></b> 遮住，撳右邊 <b>🙈 / 👁️ 眼仔掣</b> 先會顯示實際銀碼；亦可以喺 <b>「⚙️ 設定」</b> 取消顯示成格總花費。</p>
+      <h3 style="margin:12px 0 4px; font-size:0.98rem;">💾 備份與轉機</h3>
+      <p style="margin:0;">所有紀錄、相片同設定都<b>只儲於你部裝置嘅瀏覽器入面</b>。建議定期撳 <b>「💾 匯出 / 匯入」</b> 下載 <code>.json</code> 備份檔。</p>
     </div>
-
     <div style="margin-top:16px; display:flex; justify-content:flex-end;">
       <button onclick="closeGuide()">明啦！關閉</button>
     </div>
   </div>
 </div>
 
-<!-- Annual Recap Modal (IG Story Generator) -->
 <div id="recapModalBg" class="modal-bg" onclick="if(event.target===this) closeRecapModal()">
   <div class="modal" style="max-width:440px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">🎉 年度回顧 IG 圖</h2>
       <button class="btn-outline" style="padding:4px 10px;" onclick="closeRecapModal()">✕</button>
     </div>
-
     <div class="form-grid" style="margin-bottom:10px;">
-      <div>
-        <label>選擇年份</label>
-        <select id="recapYear" onchange="drawRecapCanvas()"></select>
-      </div>
+      <div><label>選擇年份</label><select id="recapYear" onchange="drawRecapCanvas()"></select></div>
       <div style="display:flex; align-items:flex-end;">
-        <label class="toggle-row" style="margin:0 0 8px;">
-          <input type="checkbox" id="recapShowPrice" onchange="drawRecapCanvas()" />
-          <span>印上總花費</span>
-        </label>
+        <label class="toggle-row" style="margin:0 0 8px;"><input type="checkbox" id="recapShowPrice" onchange="drawRecapCanvas()" /><span>印上總花費</span></label>
       </div>
     </div>
-
     <div style="text-align:center; background:#f2ebe3; border-radius:12px; padding:10px;">
       <canvas id="recapCanvas" width="1080" height="1920" style="width:100%; max-width:260px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.18);"></canvas>
     </div>
-
-    <p style="font-size:0.78rem; color:var(--muted); margin:8px 0 0; text-align:center;">
-      💡 圖片比例為 9:16（1080×1920），可直接放 IG Story。iPhone 如未自動下載，可長按上方圖片「加入照片」。
-    </p>
-
     <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
       <button class="btn-outline" onclick="closeRecapModal()">關閉</button>
       <button onclick="downloadRecapImage()">📥 下載圖片</button>
@@ -803,122 +488,75 @@
   let selectedYear = "all";
   let selectedRegion = "all";
   let sortOrder = settings.sortOrder || "asc";
-  let isTotalVisible = false; // 每次開網頁都預設遮住銀碼
+  let isTotalVisible = false;
   let cachedTotalEntries = [];
 
-  function openGuide() {
-    document.getElementById("guideModalBg").classList.add("open");
+  function getTodayStr() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }
+  function isUpcomingConcert(r) {
+    return Boolean(r.date && r.date > getTodayStr());
+  }
+  function getDaysUntil(dateStr) {
+    if (!dateStr) return null;
+    const today = new Date(getTodayStr() + "T00:00:00");
+    const target = new Date(dateStr + "T00:00:00");
+    return Math.round((target - today) / (1000 * 60 * 60 * 24));
   }
 
-  function closeGuide() {
-    document.getElementById("guideModalBg").classList.remove("open");
-  }
+  function openGuide() { document.getElementById("guideModalBg").classList.add("open"); }
+  function closeGuide() { document.getElementById("guideModalBg").classList.remove("open"); }
+  function openBackupModal() { document.getElementById("backupModalBg").classList.add("open"); }
+  function closeBackupModal() { document.getElementById("backupModalBg").classList.remove("open"); }
+  function getDefaultCurrency() { return settings.currency || "HK$"; }
 
-  function openBackupModal() {
-    document.getElementById("backupModalBg").classList.add("open");
-  }
-
-  function closeBackupModal() {
-    document.getElementById("backupModalBg").classList.remove("open");
-  }
-
-  function getDefaultCurrency() {
-    return settings.currency || "HK$";
-  }
-
-  function toggleTotalMask() {
-    isTotalVisible = !isTotalVisible;
-    renderTotalValue();
-  }
-
+  function toggleTotalMask() { isTotalVisible = !isTotalVisible; renderTotalValue(); }
   function renderTotalValue() {
     const defaultCur = getDefaultCurrency();
     const totalEl = document.getElementById("statTotal");
     const eyeBtn = document.getElementById("toggleTotalEye");
     if (!totalEl || !eyeBtn) return;
-
-    if (!isTotalVisible) {
-      totalEl.className = "stat-value";
-      totalEl.textContent = "****";
-      eyeBtn.textContent = "🙈";
-      return;
-    }
-
+    if (!isTotalVisible) { totalEl.className = "stat-value"; totalEl.textContent = "****"; eyeBtn.textContent = "🙈"; return; }
     eyeBtn.textContent = "👁️";
-    if (!cachedTotalEntries.length) {
-      totalEl.className = "stat-value";
-      totalEl.textContent = `${defaultCur} 0`;
-    } else if (cachedTotalEntries.length === 1) {
-      totalEl.className = "stat-value";
-      totalEl.textContent = `${cachedTotalEntries[0][0]} ${cachedTotalEntries[0][1].toLocaleString()}`;
-    } else {
-      totalEl.className = "stat-sub-totals";
-      totalEl.innerHTML = cachedTotalEntries.map(([c, sum]) => `${c} ${sum.toLocaleString()}`).join("<br/>");
-    }
+    if (!cachedTotalEntries.length) { totalEl.className = "stat-value"; totalEl.textContent = `${defaultCur} 0`; }
+    else if (cachedTotalEntries.length === 1) { totalEl.className = "stat-value"; totalEl.textContent = `${cachedTotalEntries[0][0]} ${cachedTotalEntries[0][1].toLocaleString()}`; }
+    else { totalEl.className = "stat-sub-totals"; totalEl.innerHTML = cachedTotalEntries.map(([c, sum]) => `${c} ${sum.toLocaleString()}`).join("<br/>"); }
   }
 
-  function onYearChange(val) {
-    selectedYear = val;
-    render();
-  }
-
-  function onRegionChange(val) {
-    selectedRegion = val;
-    render();
-  }
-
+  function onYearChange(val) { selectedYear = val; render(); }
+  function onRegionChange(val) { selectedRegion = val; render(); }
   function toggleSortOrder() {
     sortOrder = sortOrder === "asc" ? "desc" : "asc";
     settings.sortOrder = sortOrder;
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     render();
   }
-
   function updateSortButton() {
-    const btn = document.getElementById("sortToggleBtn");
-    btn.textContent = sortOrder === "asc" ? "📅 由遠到近 (舊→新)" : "📅 由近到遠 (新→舊)";
+    document.getElementById("sortToggleBtn").textContent = sortOrder === "asc" ? "📅 由遠到近 (舊→新)" : "📅 由近到遠 (新→舊)";
   }
-
   function updateFilterOptions() {
     const ySel = document.getElementById("yearFilter");
-    const years = [...new Set(records.map(r => (r.date || "").slice(0, 4)).filter(Boolean))];
-    years.sort((a, b) => sortOrder === "asc" ? a.localeCompare(b) : b.localeCompare(a));
-    if (selectedYear !== "all" && !years.includes(selectedYear)) {
-      selectedYear = "all";
-    }
-    ySel.innerHTML = `<option value="all">全部年份</option>` +
-      years.map(y => `<option value="${y}">${y} 年</option>`).join("");
+    const years = [...new Set(records.map(r => (r.date || "").slice(0, 4)).filter(Boolean))].sort((a, b) => sortOrder === "asc" ? a.localeCompare(b) : b.localeCompare(a));
+    if (selectedYear !== "all" && !years.includes(selectedYear)) selectedYear = "all";
+    ySel.innerHTML = `<option value="all">全部年份</option>` + years.map(y => `<option value="${y}">${y} 年</option>`).join("");
     ySel.value = selectedYear;
 
     const rSel = document.getElementById("regionFilter");
     const regions = [...new Set(records.map(r => r.region).filter(Boolean))];
-    if (selectedRegion !== "all" && !regions.includes(selectedRegion)) {
-      selectedRegion = "all";
-    }
-    rSel.innerHTML = `<option value="all">全部國家/地區</option>` +
-      regions.map(rg => `<option value="${rg}">${rg}</option>`).join("");
+    if (selectedRegion !== "all" && !regions.includes(selectedRegion)) selectedRegion = "all";
+    rSel.innerHTML = `<option value="all">全部國家/地區</option>` + regions.map(rg => `<option value="${rg}">${rg}</option>`).join("");
     rSel.value = selectedRegion;
   }
 
-  function openBook() {
-    document.getElementById("coverPage").classList.add("hidden");
-  }
-
-  function showCover() {
-    document.getElementById("coverPage").classList.remove("hidden");
-  }
-
-  function saveAll() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    render();
-  }
-
+  function openBook() { document.getElementById("coverPage").classList.add("hidden"); }
+  function showCover() { document.getElementById("coverPage").classList.remove("hidden"); }
+  function saveAll() { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); render(); }
   function getYoutubeEmbed(url) {
     if (!url) return "";
     const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
     return m ? `https://www.youtube.com/embed/${m[1]}` : "";
   }
-
   function compressImage(file, maxW, callback) {
     const reader = new FileReader();
     reader.onload = e => {
@@ -926,8 +564,7 @@
       img.onload = () => {
         const canvas = document.createElement("canvas");
         const scale = Math.min(1, maxW / img.width);
-        canvas.width = img.width * scale;
-        canvas.height = img.height * scale;
+        canvas.width = img.width * scale; canvas.height = img.height * scale;
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
         callback(canvas.toDataURL("image/jpeg", 0.78));
       };
@@ -935,63 +572,25 @@
     };
     reader.readAsDataURL(file);
   }
-
   function compressSquareIcon(file, size, callback) {
     const reader = new FileReader();
     reader.onload = e => {
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d");
+        canvas.width = size; canvas.height = size;
         const minSide = Math.min(img.width, img.height);
-        const sx = (img.width - minSide) / 2;
-        const sy = (img.height - minSide) / 2;
-        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        canvas.getContext("2d").drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
         callback(canvas.toDataURL("image/png"));
       };
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
-
-  function handlePosterUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    compressImage(file, 500, dataUrl => {
-      tempPosterData = dataUrl;
-      document.getElementById("fPosterUrl").value = "";
-    });
-  }
-
-  function handleBgUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    compressImage(file, 1280, dataUrl => {
-      settings.bg = dataUrl;
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      applySettings();
-    });
-  }
-
-  function handleIconUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    compressSquareIcon(file, 192, dataUrl => {
-      settings.icon = dataUrl;
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      applySettings();
-    });
-  }
-
-  function resetIcon() {
-    delete settings.icon;
-    document.getElementById("settingIconFile").value = "";
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    applySettings();
-  }
-
+  function handlePosterUpload(e) { const f = e.target.files[0]; if (f) compressImage(f, 500, d => { tempPosterData = d; document.getElementById("fPosterUrl").value = ""; }); }
+  function handleBgUpload(e) { const f = e.target.files[0]; if (f) compressImage(f, 1280, d => { settings.bg = d; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); applySettings(); }); }
+  function handleIconUpload(e) { const f = e.target.files[0]; if (f) compressSquareIcon(f, 192, d => { settings.icon = d; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); applySettings(); }); }
+  function resetIcon() { delete settings.icon; document.getElementById("settingIconFile").value = ""; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); applySettings(); }
   function toggleSettings() {
     const el = document.getElementById("settingsCard");
     el.style.display = el.style.display === "none" ? "block" : "none";
@@ -1000,12 +599,12 @@
     document.getElementById("settingSub").value = settings.sub || "收藏每一場令心跳加速嘅夜晚";
     document.getElementById("settingCurrency").value = getDefaultCurrency();
     document.getElementById("settingShowTotal").checked = settings.showTotal !== false;
+    document.getElementById("settingShowCountdown").checked = settings.showCountdown !== false;
     document.getElementById("settingOpacity").value = settings.opacity ?? 62;
     document.getElementById("settingBlur").value = settings.blur ?? 0;
     document.getElementById("settingBgm").value = settings.bgm || "";
     previewAppearance();
   }
-
   function previewAppearance() {
     const op = Number(document.getElementById("settingOpacity").value);
     const bl = Number(document.getElementById("settingBlur").value);
@@ -1014,104 +613,53 @@
     document.documentElement.style.setProperty("--card-alpha", (op / 100).toFixed(2));
     document.documentElement.style.setProperty("--card-blur", `${bl}px`);
   }
-
   function saveSettings() {
     settings.title = document.getElementById("settingTitle").value.trim() || "🎫 我的追星紀錄";
     settings.appName = document.getElementById("settingAppName").value.trim();
     settings.sub = document.getElementById("settingSub").value.trim() || "收藏每一場令心跳加速嘅夜晚";
     settings.currency = document.getElementById("settingCurrency").value;
     settings.showTotal = document.getElementById("settingShowTotal").checked;
+    settings.showCountdown = document.getElementById("settingShowCountdown").checked;
     settings.opacity = Number(document.getElementById("settingOpacity").value);
     settings.blur = Number(document.getElementById("settingBlur").value);
     settings.bgm = document.getElementById("settingBgm").value.trim();
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    applySettings();
-    render();
-    document.getElementById("settingsCard").style.display = "none";
+    applySettings(); render(); document.getElementById("settingsCard").style.display = "none";
   }
-
-  function resetBg() {
-    delete settings.bg;
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    applySettings();
-  }
-
+  function resetBg() { delete settings.bg; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); applySettings(); }
   function applySettings() {
     const title = settings.title || "🎫 我的追星紀錄";
     const appName = settings.appName || title;
     const sub = settings.sub || "收藏每一場令心跳加速嘅夜晚";
-    const op = settings.opacity ?? 62;
-    const bl = settings.blur ?? 0;
-    const showTotal = settings.showTotal !== false;
-
+    const op = settings.opacity ?? 62, bl = settings.blur ?? 0, showTotal = settings.showTotal !== false;
     document.documentElement.style.setProperty("--card-alpha", (op / 100).toFixed(2));
     document.documentElement.style.setProperty("--card-blur", `${bl}px`);
-
-    const totalCard = document.getElementById("totalSpendingCard");
-    const statsGrid = document.getElementById("statsGrid");
-    if (totalCard && statsGrid) {
-      totalCard.style.display = showTotal ? "" : "none";
-      statsGrid.classList.toggle("single-col", !showTotal);
-    }
-
-    document.title = appName;
-    document.getElementById("pageTitle").textContent = title;
-    document.getElementById("coverTitle").textContent = title;
-    document.getElementById("coverSub").textContent = sub;
-
-    const fav = document.getElementById("dynamicFavicon");
-    const apple = document.getElementById("dynamicAppleIcon");
-    const headerIcon = document.getElementById("headerIconImg");
-    const previewBox = document.getElementById("iconPreviewBox");
+    const totalCard = document.getElementById("totalSpendingCard"), statsGrid = document.getElementById("statsGrid");
+    if (totalCard && statsGrid) { totalCard.style.display = showTotal ? "" : "none"; statsGrid.classList.toggle("single-col", !showTotal); }
+    document.title = appName; document.getElementById("pageTitle").textContent = title;
+    document.getElementById("coverTitle").textContent = title; document.getElementById("coverSub").textContent = sub;
+    const fav = document.getElementById("dynamicFavicon"), apple = document.getElementById("dynamicAppleIcon");
+    const headerIcon = document.getElementById("headerIconImg"), previewBox = document.getElementById("iconPreviewBox");
     if (settings.icon) {
-      fav.href = settings.icon;
-      apple.href = settings.icon;
-      headerIcon.src = settings.icon;
-      headerIcon.style.display = "block";
+      fav.href = settings.icon; apple.href = settings.icon; headerIcon.src = settings.icon; headerIcon.style.display = "block";
       previewBox.innerHTML = `<img src="${settings.icon}" style="width:100%;height:100%;object-fit:cover;border-radius:9px;" alt="icon" />`;
-    } else {
-      fav.href = "";
-      apple.href = "";
-      headerIcon.src = "";
-      headerIcon.style.display = "none";
-      previewBox.innerHTML = "🎫";
-    }
-
+    } else { fav.href = ""; apple.href = ""; headerIcon.src = ""; headerIcon.style.display = "none"; previewBox.innerHTML = "🎫"; }
     const coverEl = document.getElementById("coverPage");
-    if (settings.bg) {
-      document.body.style.backgroundImage = `url("${settings.bg}")`;
-      coverEl.style.backgroundImage = `url("${settings.bg}")`;
-      coverEl.classList.add("has-bg");
-    } else {
-      document.body.style.backgroundImage = "none";
-      coverEl.style.backgroundImage = "linear-gradient(135deg, #d7b29d, #9f8170)";
-      coverEl.classList.remove("has-bg");
-    }
-
-    const bgmBox = document.getElementById("bgmContainer");
-    const embed = getYoutubeEmbed(settings.bgm);
-    if (embed) {
-      bgmBox.style.display = "block";
-      bgmBox.innerHTML = `<iframe src="${embed}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-    } else {
-      bgmBox.style.display = "none";
-      bgmBox.innerHTML = "";
-    }
+    if (settings.bg) { document.body.style.backgroundImage = `url("${settings.bg}")`; coverEl.style.backgroundImage = `url("${settings.bg}")`; coverEl.classList.add("has-bg"); }
+    else { document.body.style.backgroundImage = "none"; coverEl.style.backgroundImage = "linear-gradient(135deg, #d7b29d, #9f8170)"; coverEl.classList.remove("has-bg"); }
+    const bgmBox = document.getElementById("bgmContainer"), embed = getYoutubeEmbed(settings.bgm);
+    if (embed) { bgmBox.style.display = "block"; bgmBox.innerHTML = `<iframe src="${embed}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; }
+    else { bgmBox.style.display = "none"; bgmBox.innerHTML = ""; }
   }
-
   function switchTab(name, btn) {
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById("tab-" + name).classList.add("active");
-    btn.classList.add("active");
+    document.getElementById("tab-" + name).classList.add("active"); btn.classList.add("active");
   }
-
   function openModal(id = null) {
-    tempPosterData = "";
-    document.getElementById("fPosterFile").value = "";
+    tempPosterData = ""; document.getElementById("fPosterFile").value = "";
     if (id) {
-      const r = records.find(x => x.id === id);
-      if (!r) return;
+      const r = records.find(x => x.id === id); if (!r) return;
       document.getElementById("modalTitle").textContent = "✏️ 編輯紀錄";
       document.getElementById("editId").value = r.id;
       document.getElementById("fDate").value = r.date || "";
@@ -1129,418 +677,275 @@
     } else {
       document.getElementById("modalTitle").textContent = "➕ 新增演唱會紀錄";
       document.getElementById("editId").value = "";
-      document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("fDate").value = getTodayStr();
       document.getElementById("fCurrency").value = getDefaultCurrency();
       document.getElementById("fPrice").value = 0;
-      document.getElementById("fArtist").value = "";
-      document.getElementById("fTitle").value = "";
-      document.getElementById("fRegion").value = "香港";
-      document.getElementById("fVenue").value = "";
-      document.getElementById("fSeat").value = "";
-      document.getElementById("fPosterUrl").value = "";
-      document.getElementById("fYoutube").value = "";
-      document.getElementById("fNotes").value = "";
+      document.getElementById("fArtist").value = ""; document.getElementById("fTitle").value = "";
+      document.getElementById("fRegion").value = "香港"; document.getElementById("fVenue").value = "";
+      document.getElementById("fSeat").value = ""; document.getElementById("fPosterUrl").value = "";
+      document.getElementById("fYoutube").value = ""; document.getElementById("fNotes").value = "";
     }
     document.getElementById("modalBg").classList.add("open");
   }
-
-  function closeModal() {
-    document.getElementById("modalBg").classList.remove("open");
-  }
-
+  function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
   function saveRecord() {
     const artist = document.getElementById("fArtist").value.trim();
     const title = document.getElementById("fTitle").value.trim();
-    if (!artist || !title) {
-      alert("請最少填寫「演出者」同「演唱會名稱」");
-      return;
-    }
+    if (!artist || !title) { alert("請最少填寫「演出者」同「演唱會名稱」"); return; }
     const id = document.getElementById("editId").value || Date.now().toString();
-    const posterUrl = document.getElementById("fPosterUrl").value.trim();
     const rec = {
-      id,
-      date: document.getElementById("fDate").value,
-      currency: document.getElementById("fCurrency").value,
-      price: Number(document.getElementById("fPrice").value) || 0,
-      artist,
-      title,
-      region: document.getElementById("fRegion").value,
-      venue: document.getElementById("fVenue").value.trim(),
-      seat: document.getElementById("fSeat").value.trim(),
-      poster: posterUrl || tempPosterData || "",
-      youtube: document.getElementById("fYoutube").value.trim(),
-      notes: document.getElementById("fNotes").value.trim(),
+      id, date: document.getElementById("fDate").value, currency: document.getElementById("fCurrency").value,
+      price: Number(document.getElementById("fPrice").value) || 0, artist, title,
+      region: document.getElementById("fRegion").value, venue: document.getElementById("fVenue").value.trim(),
+      seat: document.getElementById("fSeat").value.trim(), poster: document.getElementById("fPosterUrl").value.trim() || tempPosterData || "",
+      youtube: document.getElementById("fYoutube").value.trim(), notes: document.getElementById("fNotes").value.trim()
     };
     const idx = records.findIndex(x => x.id === id);
-    if (idx >= 0) records[idx] = rec;
-    else records.push(rec);
-    saveAll();
-    closeModal();
+    if (idx >= 0) records[idx] = rec; else records.push(rec);
+    saveAll(); closeModal();
   }
-
-  function deleteRecord(id) {
-    if (!confirm("確定要刪除呢條紀錄？")) return;
-    records = records.filter(x => x.id !== id);
-    saveAll();
-  }
-
+  function deleteRecord(id) { if (confirm("確定要刪除呢條紀錄？")) { records = records.filter(x => x.id !== id); saveAll(); } }
   function exportData() {
-    const blob = new Blob([JSON.stringify({ records, settings }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `concert_backup_${new Date().toISOString().slice(0,10)}.json`;
-    a.click();
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ records, settings }, null, 2)], { type: "application/json" }));
+    a.download = `concert_backup_${getTodayStr()}.json`; a.click();
   }
-
   function importData(e) {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
       try {
         const data = JSON.parse(ev.target.result);
-        if (Array.isArray(data.records)) {
-          records = data.records;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-        }
-        if (data.settings) {
-          settings = data.settings;
-          sortOrder = settings.sortOrder || "asc";
-          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-          applySettings();
-        }
-        render();
-        alert("匯入成功！");
-      } catch {
-        alert("備份檔案格式有誤。");
-      }
+        if (Array.isArray(data.records)) { records = data.records; localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+        if (data.settings) { settings = data.settings; sortOrder = settings.sortOrder || "asc"; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); applySettings(); }
+        render(); alert("匯入成功！");
+      } catch { alert("備份檔案格式有誤。"); }
     };
     reader.readAsText(file);
   }
 
-  function renderPosterCard(r) {
-    return `
-      <div class="poster-item glass" onclick="openModal('${r.id}')">
-        ${r.poster ? `<img class="poster-img" src="${r.poster}" alt="${r.title}" />` : `<div class="poster-img">🎫</div>`}
-        <div class="poster-info">
-          <div class="poster-meta">${r.date || ""}</div>
+  function renderCountdownBanner() {
+    const el = document.getElementById("countdownBanner");
+    if (!el) return;
+    if (settings.showCountdown === false || !records.length) {
+      el.style.display = "none";
+      return;
+    }
+
+    const todayStr = getTodayStr();
+    const upcoming = records
+      .filter(r => r.date && r.date > todayStr)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    if (upcoming.length) {
+      const next = upcoming[0];
+      const daysLeft = getDaysUntil(next.date);
+      const pill = daysLeft === 1 ? "聽日見面！" : `仲有 ${daysLeft} 日`;
+      el.style.display = "flex";
+      el.onclick = () => openModal(next.id);
+      el.innerHTML = `
+        <div class="countdown-banner-text">⏳ 距離下一場 <b>${next.artist} - ${next.title}</b>（${next.date}）</div>
+        <span class="countdown-banner-pill">${pill}</span>
+      `;
+      return;
+    }
+
+    const past = records
+      .filter(r => r.date && r.date <= todayStr)
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    if (past.length) {
+      const last = past[0];
+      const daysSince = Math.abs(getDaysUntil(last.date));
+      const pill = daysSince === 0 ? "就係今日！" : `已過 ${daysSince} 日`;
+      el.style.display = "flex";
+      el.onclick = () => openModal(last.id);
+      el.innerHTML = `
+        <div class="countdown-banner-text">📅 距離上次 <b>${last.artist} - ${last.title}</b>（${last.date}）</div>
+        <span class="countdown-banner-pill">${pill}</span>
+      `;
+      return;
+    }
+
+    el.style.display = "none";
+  }
+
+  function renderUpcomingConcerts() {
+    const upcoming = records
+      .filter(isUpcomingConcert)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    const tabBtn = document.getElementById("upcomingTabBtn");
+    const panel = document.getElementById("tab-upcoming");
+    if (tabBtn) {
+      tabBtn.textContent = upcoming.length
+        ? `⏳ 即將到來的行程 (${upcoming.length})`
+        : "⏳ 即將到來的行程";
+    }
+    if (!panel) return;
+
+    if (!upcoming.length) {
+      panel.innerHTML = `<div class="card glass empty">暫時未有即將到來的行程。</div>`;
+      return;
+    }
+
+    const itemsHtml = upcoming.map(r => {
+      const daysLeft = getDaysUntil(r.date);
+      const daysBadge = daysLeft === 1 ? "聽日見面" : `還有 ${daysLeft} 日`;
+      const metaParts = [`📅 ${r.date}`];
+      if (r.venue) metaParts.push(`📍 ${r.venue}`);
+      if (r.seat) metaParts.push(`💺 ${r.seat}`);
+      return `
+        <div class="upcoming-item" onclick="openModal('${r.id}')">
+          <div class="upcoming-info">
+            <div class="upcoming-title">🎫 ${r.artist} - ${r.title}</div>
+            <div class="upcoming-meta">${metaParts.join(" ｜ ")}</div>
+          </div>
+          <span class="countdown-badge">${daysBadge}</span>
         </div>
+      `;
+    }).join("");
+
+    panel.innerHTML = `
+      <div class="upcoming-card glass" style="margin-bottom:0;">
+        <div class="upcoming-header">
+          <span>⏳ 即將到來的行程</span>
+          <span style="font-size:0.82rem; color:var(--muted); font-weight:600;">${upcoming.length} 場待開騷</span>
+        </div>
+        <div class="upcoming-list">${itemsHtml}</div>
       </div>
     `;
   }
-
-  function renderBarSection(title, counts) {
-    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    if (!entries.length) return "";
-    const max = entries[0][1];
-    return `<div class="card glass"><h3 style="margin-top:0;">${title}</h3>` +
-      entries.map(([name, c]) => `
-        <div class="bar-row">
-          <div class="bar-label"><span>${name}</span><span>${c} 場</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${(c/max)*100}%"></div></div>
-        </div>
-      `).join("") + `</div>`;
+  function renderPosterCard(r) {
+    return `<div class="poster-item glass" onclick="openModal('${r.id}')">${r.poster ? `<img class="poster-img" src="${r.poster}" alt="${r.title}" />` : `<div class="poster-img">🎫</div>`}<div class="poster-info"><div class="poster-meta">${r.date || ""}</div></div></div>`;
   }
-
+  function renderBarSection(title, counts) {
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]); if (!entries.length) return "";
+    const max = entries[0][1];
+    return `<div class="card glass"><h3 style="margin-top:0;">${title}</h3>` + entries.map(([name, c]) => `<div class="bar-row"><div class="bar-label"><span>${name}</span><span>${c} 場</span></div><div class="bar-track"><div class="bar-fill" style="width:${(c/max)*100}%"></div></div></div>`).join("") + `</div>`;
+  }
   function render() {
-    updateSortButton();
-    updateFilterOptions();
-
+    updateSortButton(); updateFilterOptions(); renderCountdownBanner(); renderUpcomingConcerts();
     const defaultCur = getDefaultCurrency();
-    const sorted = [...records].sort((a, b) =>
-      sortOrder === "asc"
-        ? (a.date || "").localeCompare(b.date || "")
-        : (b.date || "").localeCompare(a.date || "")
-    );
-    const filtered = sorted.filter(r => {
-      const matchYear = selectedYear === "all" || (r.date || "").startsWith(selectedYear);
-      const matchRegion = selectedRegion === "all" || r.region === selectedRegion;
-      return matchYear && matchRegion;
-    });
+    const sorted = [...records].sort((a, b) => sortOrder === "asc" ? (a.date || "").localeCompare(b.date || "") : (b.date || "").localeCompare(a.date || ""));
+    const filtered = sorted.filter(r => (selectedYear === "all" || (r.date || "").startsWith(selectedYear)) && (selectedRegion === "all" || r.region === selectedRegion));
 
-    document.getElementById("coverMeta").textContent = `已收藏 ${records.length} 場回憶`;
-    document.getElementById("statCount").textContent = `${filtered.length} 場`;
+    // 頂部統計：只計已完成（日期 <= 今日）
+    const completedAll = records.filter(r => !isUpcomingConcert(r));
+    const completedFiltered = filtered.filter(r => !isUpcomingConcert(r));
+
+    document.getElementById("coverMeta").textContent = `已完成 ${completedAll.length} 場回憶`;
+    document.getElementById("statCount").textContent = `${completedFiltered.length} 場`;
 
     const totalsByCurrency = {};
-    filtered.forEach(r => {
-      const c = r.currency || defaultCur;
-      totalsByCurrency[c] = (totalsByCurrency[c] || 0) + (Number(r.price) || 0);
-    });
+    completedFiltered.forEach(r => { const c = r.currency || defaultCur; totalsByCurrency[c] = (totalsByCurrency[c] || 0) + (Number(r.price) || 0); });
     cachedTotalEntries = Object.entries(totalsByCurrency);
     renderTotalValue();
 
     const pEl = document.getElementById("tab-posters");
-    if (!filtered.length) {
-      pEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
-    } else if (selectedYear === "all") {
+    if (!filtered.length) pEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
+    else if (selectedYear === "all") {
       const groups = {};
-      filtered.forEach(r => {
-        const y = (r.date || "").slice(0, 4) || "未分類年份";
-        if (!groups[y]) groups[y] = [];
-        groups[y].push(r);
-      });
-      const yearKeys = Object.keys(groups).sort((a, b) =>
-        sortOrder === "asc" ? a.localeCompare(b) : b.localeCompare(a)
-      );
-      pEl.innerHTML = yearKeys.map(y => `
-        <div class="year-group">
-          <div class="year-header glass">${y === "未分類年份" ? y : `${y} 年`}（${groups[y].length} 場）</div>
-          <div class="poster-grid">${groups[y].map(renderPosterCard).join("")}</div>
-        </div>
-      `).join("");
-    } else {
-      pEl.innerHTML = `<div class="poster-grid">${filtered.map(renderPosterCard).join("")}</div>`;
-    }
+      filtered.forEach(r => { const y = (r.date || "").slice(0, 4) || "未分類年份"; (groups[y] = groups[y] || []).push(r); });
+      pEl.innerHTML = Object.keys(groups).sort((a, b) => sortOrder === "asc" ? a.localeCompare(b) : b.localeCompare(a)).map(y =>
+        `<div class="year-group"><div class="year-header glass">${y === "未分類年份" ? y : `${y} 年`}（${groups[y].length} 場）</div><div class="poster-grid">${groups[y].map(renderPosterCard).join("")}</div></div>`
+      ).join("");
+    } else pEl.innerHTML = `<div class="poster-grid">${filtered.map(renderPosterCard).join("")}</div>`;
 
     const dEl = document.getElementById("tab-details");
-    if (!filtered.length) {
-      dEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
-    } else {
-      dEl.innerHTML = filtered.map(r => {
-        const yt = getYoutubeEmbed(r.youtube);
-        const cur = r.currency || defaultCur;
-        return `
-        <details class="record-card glass">
-          <summary>
-            <span>📅 ${r.date || ""} ｜ ${r.artist} - ${r.title}</span>
-            <span style="color:var(--muted); font-weight:400; white-space:nowrap;">${cur} ${Number(r.price || 0).toLocaleString()}</span>
-          </summary>
-          <div class="record-body">
-            <div>${r.poster ? `<img src="${r.poster}" />` : `<div class="poster-img" style="border-radius:10px;">🎫</div>`}</div>
-            <div>
-              <p style="margin-top:0;">
-                <b>國家 / 地區：</b>${r.region || "—"}<br/>
-                <b>場館 / 地點：</b>${r.venue || "—"}<br/>
-                <b>座位：</b>${r.seat || "—"}
-              </p>
-              ${r.notes ? `<p style="white-space:pre-wrap;"><b>當日感受：</b><br/>${r.notes}</p>` : ""}
-              ${yt ? `<iframe class="yt-frame" src="${yt}" allowfullscreen></iframe>` : ""}
-              <div style="margin-top:12px; display:flex; gap:8px;">
-                <button class="btn-outline" onclick="openModal('${r.id}')">✏️ 編輯</button>
-                <button class="btn-danger" onclick="deleteRecord('${r.id}')">🗑️ 刪除</button>
-              </div>
-            </div>
-          </div>
-        </details>`;
-      }).join("");
-    }
+    if (!filtered.length) dEl.innerHTML = `<div class="card glass empty">暫時未有符合條件嘅紀錄。</div>`;
+    else dEl.innerHTML = filtered.map(r => {
+      const yt = getYoutubeEmbed(r.youtube), cur = r.currency || defaultCur;
+      return `<details class="record-card glass"><summary><span>📅 ${r.date || ""} ｜ ${r.artist} - ${r.title}</span><span style="color:var(--muted); font-weight:400; white-space:nowrap;">${cur} ${Number(r.price || 0).toLocaleString()}</span></summary><div class="record-body"><div>${r.poster ? `<img src="${r.poster}" />` : `<div class="poster-img" style="border-radius:10px;">🎫</div>`}</div><div><p style="margin-top:0;"><b>國家 / 地區：</b>${r.region || "—"}<br/><b>場館 / 地點：</b>${r.venue || "—"}<br/><b>座位：</b>${r.seat || "—"}</p>${r.notes ? `<p style="white-space:pre-wrap;"><b>當日感受：</b><br/>${r.notes}</p>` : ""}${yt ? `<iframe class="yt-frame" src="${yt}" allowfullscreen></iframe>` : ""}<div style="margin-top:12px; display:flex; gap:8px;"><button class="btn-outline" onclick="openModal('${r.id}')">✏️ 編輯</button><button class="btn-danger" onclick="deleteRecord('${r.id}')">🗑️ 刪除</button></div></div></div></details>`;
+    }).join("");
 
     const sEl = document.getElementById("tab-stats");
-    if (!filtered.length) {
-      sEl.innerHTML = `<div class="card glass empty">有紀錄之後就會顯示統計圖表。</div>`;
-    } else {
-      const artistCounts = {};
-      const regionCounts = {};
-      filtered.forEach(r => {
-        artistCounts[r.artist] = (artistCounts[r.artist] || 0) + 1;
-        const rg = r.region || "未填寫";
-        regionCounts[rg] = (regionCounts[rg] || 0) + 1;
-      });
-      sEl.innerHTML =
-        renderBarSection("演出者觀看場數", artistCounts) +
-        renderBarSection("國家 / 地區分佈", regionCounts);
+    if (!completedFiltered.length) sEl.innerHTML = `<div class="card glass empty">有已完成紀錄之後就會顯示統計圖表。</div>`;
+    else {
+      const artistCounts = {}, regionCounts = {};
+      completedFiltered.forEach(r => { artistCounts[r.artist] = (artistCounts[r.artist] || 0) + 1; const rg = r.region || "未填寫"; regionCounts[rg] = (regionCounts[rg] || 0) + 1; });
+      sEl.innerHTML = renderBarSection("演出者觀看場數（已完成）", artistCounts) + renderBarSection("國家 / 地區分佈（已完成）", regionCounts);
     }
   }
-
-  /* ── Annual Recap (IG Story 1080x1920) ── */
   function openRecapModal() {
     const sel = document.getElementById("recapYear");
     const years = [...new Set(records.map(r => (r.date || "").slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
-    const now = new Date();
-    const defaultY = String(now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear());
-
-    if (!years.length) {
-      sel.innerHTML = `<option value="all">全部年份</option>`;
-    } else {
-      sel.innerHTML = years.map(y => `<option value="${y}">${y} 年</option>`).join("") +
-        `<option value="all">全部年份總結</option>`;
-      sel.value = years.includes(defaultY) ? defaultY : years[0];
-    }
-
-    document.getElementById("recapModalBg").classList.add("open");
-    drawRecapCanvas();
+    const now = new Date(), defaultY = String(now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear());
+    if (!years.length) sel.innerHTML = `<option value="all">全部年份</option>`;
+    else { sel.innerHTML = years.map(y => `<option value="${y}">${y} 年</option>`).join("") + `<option value="all">全部年份總結</option>`; sel.value = years.includes(defaultY) ? defaultY : years[0]; }
+    document.getElementById("recapModalBg").classList.add("open"); drawRecapCanvas();
   }
-
-  function closeRecapModal() {
-    document.getElementById("recapModalBg").classList.remove("open");
-  }
-
-  function loadImg(src) {
-    return new Promise(resolve => {
-      if (!src) return resolve(null);
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = src;
-    });
-  }
-
+  function closeRecapModal() { document.getElementById("recapModalBg").classList.remove("open"); }
+  function loadImg(src) { return new Promise(resolve => { if (!src) return resolve(null); const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => resolve(img); img.onerror = () => resolve(null); img.src = src; }); }
   function drawRoundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
   }
-
   async function drawRecapCanvas() {
-    const canvas = document.getElementById("recapCanvas");
-    const ctx = canvas.getContext("2d");
+    const canvas = document.getElementById("recapCanvas"), ctx = canvas.getContext("2d");
     const W = canvas.width, H = canvas.height;
     const yearVal = document.getElementById("recapYear").value;
     const showPrice = document.getElementById("recapShowPrice").checked;
-
-    const list = records.filter(r => yearVal === "all" || (r.date || "").startsWith(yearVal));
-    const titleText = settings.title || "🎫 我的追星紀錄";
-    const yearLabel = yearVal === "all" ? "ALL TIME" : yearVal;
-
+    const list = records.filter(r => !isUpcomingConcert(r) && (yearVal === "all" || (r.date || "").startsWith(yearVal)));
+    const titleText = settings.title || "🎫 我的追星紀錄", yearLabel = yearVal === "all" ? "ALL TIME" : yearVal;
     const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, "#3b2c26");
-    grad.addColorStop(0.5, "#6b4f43");
-    grad.addColorStop(1, "#2a1f1b");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
+    grad.addColorStop(0, "#3b2c26"); grad.addColorStop(0.5, "#6b4f43"); grad.addColorStop(1, "#2a1f1b");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
     if (settings.bg) {
       const bgImg = await loadImg(settings.bg);
       if (bgImg) {
-        const scale = Math.max(W / bgImg.width, H / bgImg.height);
-        const sw = W / scale, sh = H / scale;
-        const sx = (bgImg.width - sw) / 2, sy = (bgImg.height - sh) / 2;
-        ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, W, H);
-        ctx.fillStyle = "rgba(25, 18, 15, 0.58)";
-        ctx.fillRect(0, 0, W, H);
+        const scale = Math.max(W / bgImg.width, H / bgImg.height), sw = W / scale, sh = H / scale;
+        ctx.drawImage(bgImg, (bgImg.width - sw) / 2, (bgImg.height - sh) / 2, sw, sh, 0, 0, W, H);
+        ctx.fillStyle = "rgba(25, 18, 15, 0.58)"; ctx.fillRect(0, 0, W, H);
       }
     }
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(255,255,255,0.82)";
-    ctx.font = "600 34px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    ctx.fillText(titleText, W / 2, 130);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 108px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    ctx.fillText(`${yearLabel}`, W / 2, 245);
-
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    ctx.font = "600 40px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    ctx.fillText("追星年度回顧", W / 2, 310);
-
+    ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.82)";
+    ctx.font = "600 34px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif"; ctx.fillText(titleText, W / 2, 130);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 108px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif"; ctx.fillText(`${yearLabel}`, W / 2, 245);
+    ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "600 40px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif"; ctx.fillText("追星年度回顧", W / 2, 310);
     drawRoundRect(ctx, 84, 370, W - 168, showPrice ? 250 : 190, 36);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "800 92px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    ctx.fillText(`${list.length} 場`, W / 2, 478);
-
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
-    ctx.font = "500 32px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    ctx.fillText("今年去過嘅現場回憶", W / 2, 530);
-
+    ctx.fillStyle = "rgba(255, 255, 255, 0.16)"; ctx.fill(); ctx.strokeStyle = "rgba(255, 255, 255, 0.45)"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.font = "800 92px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif"; ctx.fillText(`${list.length} 場`, W / 2, 478);
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "500 32px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif"; ctx.fillText("今年去過嘅現場回憶", W / 2, 530);
     if (showPrice) {
-      const totals = {};
-      const defaultCur = getDefaultCurrency();
-      list.forEach(r => {
-        const c = r.currency || defaultCur;
-        totals[c] = (totals[c] || 0) + (Number(r.price) || 0);
-      });
+      const totals = {}, defaultCur = getDefaultCurrency();
+      list.forEach(r => { const c = r.currency || defaultCur; totals[c] = (totals[c] || 0) + (Number(r.price) || 0); });
       const priceText = Object.entries(totals).map(([c, s]) => `${c} ${s.toLocaleString()}`).join(" / ") || `${defaultCur} 0`;
-      ctx.fillStyle = "#ffe6cf";
-      ctx.font = "700 32px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-      ctx.fillText(`總花費：${priceText}`, W / 2, 588);
+      ctx.fillStyle = "#ffe6cf"; ctx.font = "700 32px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif"; ctx.fillText(`總花費：${priceText}`, W / 2, 588);
     }
-
-    const artistMap = {};
-    const regions = new Set();
-    list.forEach(r => {
-      if (r.artist) artistMap[r.artist] = (artistMap[r.artist] || 0) + 1;
-      if (r.region) regions.add(r.region);
-    });
+    const artistMap = {}, regions = new Set();
+    list.forEach(r => { if (r.artist) artistMap[r.artist] = (artistMap[r.artist] || 0) + 1; if (r.region) regions.add(r.region); });
     const topArtists = Object.entries(artistMap).sort((a, b) => b[1] - a[1]).slice(0, 3);
-
     const infoY = showPrice ? 670 : 620;
     drawRoundRect(ctx, 84, infoY, W - 168, 290, 36);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.38)";
-    ctx.stroke();
-
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#ffe6cf";
-    ctx.font = "700 32px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    ctx.fillText("🏆 最常睇演出者", 136, infoY + 62);
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "600 36px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    if (topArtists.length) {
-      topArtists.forEach(([name, count], i) => {
-        ctx.fillText(`${i + 1}. ${name}（${count} 場）`, 136, infoY + 120 + i * 52);
-      });
-    } else {
-      ctx.fillText("未有紀錄", 136, infoY + 120);
-    }
-
-    const regionText = [...regions].join(" · ") || "—";
-    ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(255,255,255,0.88)";
-    ctx.font = "600 30px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
-    ctx.fillText(`✈️ 足跡：${regionText}`, W / 2, infoY + 345);
-
+    ctx.fillStyle = "rgba(255, 255, 255, 0.14)"; ctx.fill(); ctx.strokeStyle = "rgba(255, 255, 255, 0.38)"; ctx.stroke();
+    ctx.textAlign = "left"; ctx.fillStyle = "#ffe6cf"; ctx.font = "700 32px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif"; ctx.fillText("🏆 最常睇演出者", 136, infoY + 62);
+    ctx.fillStyle = "#fff"; ctx.font = "600 36px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
+    if (topArtists.length) topArtists.forEach(([name, count], i) => ctx.fillText(`${i + 1}. ${name}（${count} 場）`, 136, infoY + 120 + i * 52));
+    else ctx.fillText("未有紀錄", 136, infoY + 120);
+    ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.font = "600 30px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
+    ctx.fillText(`✈️ 足跡：${[...regions].join(" · ") || "—"}`, W / 2, infoY + 345);
     const posterUrls = list.filter(r => r.poster).slice(0, 6).map(r => r.poster);
     if (posterUrls.length) {
-      const gridTop = infoY + 400;
-      const cols = 3, gap = 22;
-      const tileW = (W - 168 - gap * (cols - 1)) / cols;
-      const tileH = tileW * 1.33;
-
+      const gridTop = infoY + 400, cols = 3, gap = 22, tileW = (W - 168 - gap * (cols - 1)) / cols, tileH = tileW * 1.33;
       const imgs = await Promise.all(posterUrls.map(loadImg));
       imgs.forEach((img, idx) => {
         if (!img) return;
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        const x = 84 + col * (tileW + gap);
-        const y = gridTop + row * (tileH + gap);
-
-        ctx.save();
-        drawRoundRect(ctx, x, y, tileW, tileH, 20);
-        ctx.clip();
-        const scale = Math.max(tileW / img.width, tileH / img.height);
-        const sw = tileW / scale, sh = tileH / scale;
-        const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
-        ctx.drawImage(img, sx, sy, sw, sh, x, y, tileW, tileH);
-        ctx.restore();
-
-        drawRoundRect(ctx, x, y, tileW, tileH, 20);
-        ctx.strokeStyle = "rgba(255,255,255,0.5)";
-        ctx.lineWidth = 3;
-        ctx.stroke();
+        const x = 84 + (idx % cols) * (tileW + gap), y = gridTop + Math.floor(idx / cols) * (tileH + gap);
+        ctx.save(); drawRoundRect(ctx, x, y, tileW, tileH, 20); ctx.clip();
+        const scale = Math.max(tileW / img.width, tileH / img.height), sw = tileW / scale, sh = tileH / scale;
+        ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, tileW, tileH);
+        ctx.restore(); drawRoundRect(ctx, x, y, tileW, tileH, 20); ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 3; ctx.stroke();
       });
     }
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(255,255,255,0.65)";
-    ctx.font = "500 28px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
+    ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.65)"; ctx.font = "500 28px -apple-system, 'PingFang HK', 'Noto Sans TC', sans-serif";
     ctx.fillText("Made with Concert Diary", W / 2, H - 64);
   }
-
   function downloadRecapImage() {
-    const canvas = document.getElementById("recapCanvas");
-    const yearVal = document.getElementById("recapYear").value;
     const a = document.createElement("a");
-    a.href = canvas.toDataURL("image/png");
-    a.download = `concert_recap_${yearVal}.png`;
-    a.click();
+    a.href = document.getElementById("recapCanvas").toDataURL("image/png");
+    a.download = `concert_recap_${document.getElementById("recapYear").value}.png`; a.click();
   }
 
   applySettings();
