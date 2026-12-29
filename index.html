@@ -106,37 +106,55 @@
     .stat-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; line-height: 1.35; }
     .stat-sub-totals { font-size: 0.95rem; font-weight: 600; margin-top: 4px; line-height: 1.45; }
 
-    /* ── Countdown / Days-Since Banner ── */
+    /* ── Upcoming Countdown Banner (translucent glass + white text halo + 3-line layout) ── */
     .countdown-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 12px 16px;
+      padding: 14px 16px;
       border-radius: 14px;
       margin-bottom: 14px;
       cursor: pointer;
       transition: transform 0.12s, background 0.15s;
     }
     .countdown-banner:hover {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.78);
       transform: translateY(-1px);
     }
-    .countdown-banner-text {
-      font-size: 0.92rem;
-      color: var(--text);
-      line-height: 1.4;
+    .countdown-banner-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.92), 0 0 3px rgba(255, 255, 255, 0.98);
     }
-    .countdown-banner-text b { color: var(--accent-hover); }
+    .countdown-banner-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #463830;
+    }
+    .countdown-banner-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #211915;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .countdown-banner-date {
+      font-size: 0.82rem;
+      color: #54453c;
+    }
     .countdown-banner-pill {
       flex-shrink: 0;
       background: var(--accent);
       color: #fff;
       font-size: 0.85rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
     .upcoming-card { border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
@@ -312,7 +330,7 @@
         <div class="full">
           <label class="toggle-row">
             <input type="checkbox" id="settingShowCountdown" checked />
-            <span>喺主畫面顯示「倒數下一場 / 距離上次日數」</span>
+            <span>有即將到來的行程時顯示倒數橫幅</span>
           </label>
         </div>
         <div>
@@ -352,7 +370,7 @@
       </div>
     </div>
 
-    <!-- Countdown / Days-Since Banner -->
+    <!-- Upcoming Countdown Banner (only shown when there is an upcoming concert) -->
     <div id="countdownBanner" class="countdown-banner glass" style="display:none;"></div>
 
     <div class="tabs">
@@ -443,7 +461,7 @@
       <h3 style="margin:12px 0 4px; font-size:0.98rem;">⏳ 即將到來的行程 &amp; 統計範圍</h3>
       <ul style="margin:0 0 8px; padding-left:18px;">
         <li>日期<b>大於今日</b>嘅演唱會會自動列入 <b>「⏳ 即將到來的行程」</b> 分頁並顯示倒數日數。</li>
-        <li>主畫面統計卡下面會自動顯示<b>距離下一場倒數</b>（如果未有待開騷場次，就改為顯示<b>距離上次演唱會已過日數</b>）；可喺 <b>「⚙️ 設定」</b> 開關呢個提示列。</li>
+        <li>當有待開騷場次時，主畫面統計卡下面會自動顯示<b>倒數橫幅</b>（冇待開騷場次時會自動隱藏）；亦可喺 <b>「⚙️ 設定」</b> 開關呢個功能。</li>
         <li>頂部嘅 <b>總觀看場數、總花費</b> 只計算<b>已完成</b>（日期 ≤ 今日）嘅場次。</li>
       </ul>
       <h3 style="margin:12px 0 4px; font-size:0.98rem;">🙈 總花費私隱保護（銀行 App 模式）</h3>
@@ -727,47 +745,33 @@
   function renderCountdownBanner() {
     const el = document.getElementById("countdownBanner");
     if (!el) return;
-    if (settings.showCountdown === false || !records.length) {
+    if (settings.showCountdown === false) {
       el.style.display = "none";
       return;
     }
 
-    const todayStr = getTodayStr();
     const upcoming = records
-      .filter(r => r.date && r.date > todayStr)
+      .filter(isUpcomingConcert)
       .sort((a, b) => a.date.localeCompare(b.date));
 
-    if (upcoming.length) {
-      const next = upcoming[0];
-      const daysLeft = getDaysUntil(next.date);
-      const pill = daysLeft === 1 ? "聽日見面！" : `仲有 ${daysLeft} 日`;
-      el.style.display = "flex";
-      el.onclick = () => openModal(next.id);
-      el.innerHTML = `
-        <div class="countdown-banner-text">⏳ 距離下一場 <b>${next.artist} - ${next.title}</b>（${next.date}）</div>
-        <span class="countdown-banner-pill">${pill}</span>
-      `;
+    if (!upcoming.length) {
+      el.style.display = "none";
       return;
     }
 
-    const past = records
-      .filter(r => r.date && r.date <= todayStr)
-      .sort((a, b) => b.date.localeCompare(a.date));
-
-    if (past.length) {
-      const last = past[0];
-      const daysSince = Math.abs(getDaysUntil(last.date));
-      const pill = daysSince === 0 ? "就係今日！" : `已過 ${daysSince} 日`;
-      el.style.display = "flex";
-      el.onclick = () => openModal(last.id);
-      el.innerHTML = `
-        <div class="countdown-banner-text">📅 距離上次 <b>${last.artist} - ${last.title}</b>（${last.date}）</div>
-        <span class="countdown-banner-pill">${pill}</span>
-      `;
-      return;
-    }
-
-    el.style.display = "none";
+    const next = upcoming[0];
+    const daysLeft = getDaysUntil(next.date);
+    const pill = daysLeft === 1 ? "聽日見面！" : `仲有 ${daysLeft} 日`;
+    el.style.display = "flex";
+    el.onclick = () => openModal(next.id);
+    el.innerHTML = `
+      <div class="countdown-banner-body">
+        <div class="countdown-banner-label">⏳ 距離下一場</div>
+        <div class="countdown-banner-title">${next.artist} - ${next.title}</div>
+        <div class="countdown-banner-date">${next.date}</div>
+      </div>
+      <span class="countdown-banner-pill">${pill}</span>
+    `;
   }
 
   function renderUpcomingConcerts() {
